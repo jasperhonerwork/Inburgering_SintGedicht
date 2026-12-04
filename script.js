@@ -168,6 +168,8 @@ const screens = {
   intro: document.getElementById("screen-intro"),
   category: document.getElementById("screen-category"),
   quiz: document.getElementById("screen-quiz"),
+  faarGate: document.getElementById("screen-faar-gate"),
+  faarQuestion: document.getElementById("screen-faar-question"),
   loading: document.getElementById("screen-loading"),
   deportation: document.getElementById("screen-deportation"),
   phoneBlocked: document.getElementById("screen-phone-blocked"),
@@ -207,7 +209,7 @@ document.getElementById("btn-category-continue").addEventListener("click", () =>
 
 function enterCategory(idx) {
   if (idx >= CATEGORIES.length) {
-    finishPass();
+    showScreen("faarGate");
     return;
   }
   categoryIndex = idx;
@@ -345,6 +347,65 @@ document.getElementById("btn-next").addEventListener("click", () => {
     finishPass();
   }
 });
+
+const FAAR_OPTIONS = [
+  { label: "Opa en oma", icon: "👴👵" },
+  { label: "Tante Veer", icon: "🪶" },
+  { label: "Tante Stef", icon: "🎨" },
+  { label: "Oom Jasper", icon: "💎" },
+];
+const FAAR_POSITIONS = [
+  { top: "10%", left: "8%", rotate: "-6deg" },
+  { top: "5%", left: "58%", rotate: "4deg" },
+  { top: "55%", left: "4%", rotate: "5deg" },
+  { top: "60%", left: "55%", rotate: "-4deg" },
+];
+
+document.getElementById("btn-faar-no").addEventListener("click", finishPass);
+document.getElementById("btn-faar-yes").addEventListener("click", () => {
+  showScreen("faarQuestion");
+  renderFaarQuestion();
+});
+document.getElementById("btn-faar-next").addEventListener("click", finishPass);
+
+function renderFaarQuestion() {
+  const container = document.getElementById("faar-answers");
+  container.innerHTML = "";
+  document.getElementById("faar-feedback").textContent = "";
+  document.getElementById("btn-faar-next").style.display = "none";
+
+  const shuffled = [...FAAR_OPTIONS].sort(() => Math.random() - 0.5);
+
+  shuffled.forEach((opt, i) => {
+    const btn = document.createElement("button");
+    btn.className = "faar-option";
+    btn.innerHTML = `<span class="faar-icon">${opt.icon}</span><span>${opt.label}</span>`;
+    const pos = FAAR_POSITIONS[i];
+    btn.style.top = pos.top;
+    btn.style.left = pos.left;
+    btn.style.transform = `rotate(${pos.rotate})`;
+    btn.addEventListener("click", () => handleFaarClick(btn, container));
+    container.appendChild(btn);
+  });
+}
+
+function handleFaarClick(btn, container) {
+  const isOomJasper = btn.textContent.includes("Oom Jasper");
+
+  if (isOomJasper) {
+    document.querySelectorAll(".faar-option").forEach((b) => (b.style.pointerEvents = "none"));
+    document.getElementById("faar-feedback").textContent = "Goedzo Faar, dat klopt helemaal! 💎";
+    document.getElementById("btn-faar-next").style.display = "block";
+    return;
+  }
+
+  btn.innerHTML = `<span class="faar-icon">💎</span><span>Oom Jasper</span>`;
+  btn.classList.add("jumping");
+  const freeSpot = FAAR_POSITIONS[Math.floor(Math.random() * FAAR_POSITIONS.length)];
+  btn.style.top = freeSpot.top;
+  btn.style.left = freeSpot.left;
+  btn.style.transform = `rotate(${Math.random() * 16 - 8}deg)`;
+}
 
 function finishPass() {
   if (roundWrongQuestions.length === 0) {

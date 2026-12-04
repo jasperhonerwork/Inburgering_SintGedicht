@@ -289,6 +289,61 @@ p { color: #3a3a3a; line-height: 1.5; }
 .category-screen { text-align: center; padding: 30px 10px; }
 .category-icon { font-size: 2.6rem; margin-bottom: 6px; }
 
+/* Faar-poort */
+.faar-gate { text-align: center; padding: 30px 10px; }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--navy);
+  border: 2px solid #e6ddd0;
+}
+
+.btn-secondary:hover { background: #f4ede0; }
+
+/* Faar-vraag: zwevende antwoorden */
+.faar-question { text-align: center; }
+
+.faar-answers {
+  position: relative;
+  height: 300px;
+  margin-top: 16px;
+}
+
+.faar-option {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 10px 14px;
+  border: none;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 8px 18px rgba(0,0,0,0.18);
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--navy);
+  transition: top 0.5s cubic-bezier(.34,1.56,.64,1), left 0.5s cubic-bezier(.34,1.56,.64,1), transform 0.5s cubic-bezier(.34,1.56,.64,1);
+  animation: bob 3s ease-in-out infinite;
+}
+
+.faar-option .faar-icon { font-size: 1.8rem; }
+
+@keyframes bob {
+  0%, 100% { margin-top: 0px; }
+  50% { margin-top: -8px; }
+}
+
+.faar-option.jumping { animation: none; }
+
+.faar-feedback {
+  min-height: 1.4em;
+  font-weight: 700;
+  color: #1f9d55;
+  margin-top: 10px;
+}
+
 /* Deportatie-schrikscherm */
 .deportation {
   text-align: center;
