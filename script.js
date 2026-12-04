@@ -106,8 +106,13 @@ let score = 0;
 const screens = {
   intro: document.getElementById("screen-intro"),
   quiz: document.getElementById("screen-quiz"),
+  loading: document.getElementById("screen-loading"),
   result: document.getElementById("screen-result"),
 };
+
+const appCard = document.getElementById("app");
+const horse = document.getElementById("horse");
+const mascot = document.getElementById("mascot");
 
 function showScreen(name) {
   Object.values(screens).forEach((el) => el.classList.remove("active"));
@@ -136,6 +141,8 @@ function renderQuestion() {
   document.getElementById("question-text").textContent = q.question;
   document.getElementById("feedback").textContent = "";
   document.getElementById("btn-next").style.display = "none";
+  mascot.textContent = "🧦";
+  mascot.classList.remove("happy", "sad");
 
   const pct = (currentIndex / QUESTIONS.length) * 100;
   document.getElementById("progress-fill").style.width = pct + "%";
@@ -167,9 +174,30 @@ function selectOption(selectedIndex) {
   feedback.textContent = isCorrect ? q.feedbackCorrect : q.feedbackWrong;
   feedback.style.color = isCorrect ? "#1f9d55" : "#d64545";
 
-  if (isCorrect) score++;
+  if (isCorrect) {
+    score++;
+    mascot.textContent = "😄";
+    mascot.classList.add("happy");
+  } else {
+    mascot.textContent = "😳";
+    mascot.classList.add("sad");
+    triggerShake();
+    triggerHorse();
+  }
 
   document.getElementById("btn-next").style.display = "block";
+}
+
+function triggerShake() {
+  appCard.classList.remove("shake");
+  void appCard.offsetWidth; // forceer reflow zodat de animatie opnieuw start
+  appCard.classList.add("shake");
+}
+
+function triggerHorse() {
+  horse.classList.remove("gallop");
+  void horse.offsetWidth;
+  horse.classList.add("gallop");
 }
 
 document.getElementById("btn-next").addEventListener("click", () => {
@@ -177,7 +205,8 @@ document.getElementById("btn-next").addEventListener("click", () => {
   if (currentIndex < QUESTIONS.length) {
     renderQuestion();
   } else {
-    showResult();
+    showScreen("loading");
+    setTimeout(showResult, 1800);
   }
 });
 
@@ -192,21 +221,27 @@ function showResult() {
   document.getElementById("score-text").textContent = `${score} / ${QUESTIONS.length}`;
   document.getElementById("result-title").textContent = resultTitle;
   showScreen("result");
-  launchConfetti();
+  launchPepernoten();
 }
 
-function launchConfetti() {
-  const colors = ["#ff7a1a", "#1b2a4a", "#1f9d55", "#d64545", "#ffd166"];
+function launchPepernoten(originX, originY) {
   const container = document.getElementById("confetti");
-  container.innerHTML = "";
-  for (let i = 0; i < 80; i++) {
+  const fromClick = originX !== undefined;
+  const count = fromClick ? 14 : 70;
+  for (let i = 0; i < count; i++) {
     const piece = document.createElement("div");
-    piece.className = "confetti-piece";
-    piece.style.left = Math.random() * 100 + "vw";
-    piece.style.background = colors[Math.floor(Math.random() * colors.length)];
+    piece.className = "confetti-piece pepernoot";
+    piece.style.left = fromClick ? `${originX + (Math.random() * 60 - 30)}px` : Math.random() * 100 + "vw";
+    piece.style.top = fromClick ? `${originY}px` : "-10px";
     piece.style.animationDuration = 2 + Math.random() * 2 + "s";
-    piece.style.animationDelay = Math.random() * 0.5 + "s";
+    piece.style.animationDelay = Math.random() * 0.4 + "s";
     container.appendChild(piece);
+    setTimeout(() => piece.remove(), 4500);
   }
-  setTimeout(() => { container.innerHTML = ""; }, 4500);
 }
+
+// Klik ergens op het intro- of resultaatscherm voor een handvol pepernoten
+screens.intro.addEventListener("click", (e) => launchPepernoten(e.clientX, e.clientY));
+screens.result.addEventListener("click", (e) => {
+  if (e.target.id !== "btn-retry") launchPepernoten(e.clientX, e.clientY);
+});

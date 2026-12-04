@@ -9,6 +9,7 @@
 <body>
 
 <div class="confetti-container" id="confetti"></div>
+<div class="horse" id="horse">🐎</div>
 
 <main class="card" id="app">
 
@@ -35,11 +36,20 @@
     <div class="progress-bar">
       <div class="progress-fill" id="progress-fill"></div>
     </div>
-    <p class="question-counter"><span id="q-index">1</span> / <span id="q-total">8</span></p>
+    <div class="mascot-row">
+      <span class="mascot" id="mascot">🧦</span>
+      <p class="question-counter"><span id="q-index">1</span> / <span id="q-total">8</span></p>
+    </div>
     <h2 id="question-text">Vraag</h2>
     <div class="options" id="options-container"></div>
     <p class="feedback" id="feedback"></p>
     <button class="btn" id="btn-next" style="display:none;">Volgende</button>
+  </section>
+
+  <!-- LAADSCHERM -->
+  <section id="screen-loading" class="screen">
+    <div class="spinner"></div>
+    <p class="loading-text" id="loading-text">Bezig met controleren bij de IND...</p>
   </section>
 
   <!-- RESULTAAT / DIPLOMA SCHERM -->

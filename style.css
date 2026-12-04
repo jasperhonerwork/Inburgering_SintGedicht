@@ -211,3 +211,100 @@ p { color: #3a3a3a; line-height: 1.5; }
 @media (max-width: 380px) {
   .card { padding: 22px 16px 26px; }
 }
+
+/* --- Visuele grapjes --- */
+
+/* Schudden bij fout antwoord */
+@keyframes shake {
+  10%, 90% { transform: translateX(-1px); }
+  20%, 80% { transform: translateX(2px); }
+  30%, 50%, 70% { transform: translateX(-4px); }
+  40%, 60% { transform: translateX(4px); }
+}
+
+.card.shake { animation: shake 0.5s; }
+
+/* Mascotje naast de voortgangsteller */
+.mascot-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.mascot {
+  font-size: 1.6rem;
+  transition: transform 0.2s ease;
+}
+
+.mascot.happy { transform: scale(1.3) rotate(-8deg); }
+.mascot.sad { transform: scale(1.1) rotate(8deg); filter: grayscale(0.4); }
+
+/* Galopperend Sinterklaaspaard bij fout antwoord */
+.horse {
+  position: fixed;
+  top: 40%;
+  left: -80px;
+  font-size: 2.2rem;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.horse.gallop {
+  animation: gallop 1.4s ease-in-out;
+}
+
+@keyframes gallop {
+  0% { left: -80px; opacity: 1; transform: translateY(0) scaleX(-1); }
+  45% { transform: translateY(-10px) scaleX(-1); }
+  50% { transform: translateY(0) scaleX(-1); }
+  95% { opacity: 1; }
+  100% { left: 110vw; opacity: 0; transform: translateY(0) scaleX(-1); }
+}
+
+/* Laadscherm "IND controle" */
+#screen-loading { text-align: center; padding: 40px 10px; }
+
+.spinner {
+  width: 46px;
+  height: 46px;
+  margin: 0 auto 18px;
+  border: 5px solid #e6ddd0;
+  border-top-color: var(--orange);
+  border-radius: 50%;
+  animation: spin 0.9s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.loading-text {
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* Batik-achtig patroon op introscherm, Delfts blauw op diploma */
+#screen-intro {
+  background-image:
+    radial-gradient(circle at 20% 20%, rgba(255,122,26,0.08) 0, transparent 45%),
+    radial-gradient(circle at 80% 10%, rgba(27,42,74,0.07) 0, transparent 40%),
+    repeating-linear-gradient(45deg, rgba(27,42,74,0.05) 0 6px, transparent 6px 18px),
+    repeating-linear-gradient(-45deg, rgba(255,122,26,0.05) 0 6px, transparent 6px 18px);
+  border-radius: 14px;
+}
+
+.diploma {
+  background-image:
+    radial-gradient(circle at 15% 85%, rgba(27,42,74,0.06) 0, transparent 40%),
+    radial-gradient(circle at 85% 15%, rgba(27,42,74,0.06) 0, transparent 40%),
+    repeating-radial-gradient(circle at 50% 50%, rgba(27,42,74,0.05) 0 2px, transparent 2px 14px);
+}
+
+/* Pepernoten (ronde variant van confetti) */
+.confetti-piece.pepernoot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #8a5a2b !important;
+  box-shadow: inset -2px -2px 2px rgba(0,0,0,0.25);
+}
