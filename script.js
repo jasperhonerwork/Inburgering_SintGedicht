@@ -531,15 +531,13 @@ function downloadCertificate() {
   ctx.fillText(`Aantal pogingen: ${roundsTaken}`, canvas.width / 2, 420);
 
   ctx.fillStyle = "#e2660a";
-  ctx.font = "italic 24px Georgia, serif";
+  ctx.font = "italic 26px Georgia, serif";
   const rhymeLines = [
-    "Geslaagd! Berg je telefoon nu maar op,",
-    "en pak je gedicht weer erbij op de kop —",
-    "want daar, tussen de regels, wacht nog meer plezier,",
-    "lees maar fijn verder... Sinterklaas is hier!",
+    "Nu snel terug naar je gedicht,",
+    "voor dít rijmpje heb ik voor AI gezwicht 😉",
   ];
   rhymeLines.forEach((line, i) => {
-    ctx.fillText(line, canvas.width / 2, 490 + i * 34);
+    ctx.fillText(line, canvas.width / 2, 500 + i * 38);
   });
 
   ctx.fillStyle = "#888";
