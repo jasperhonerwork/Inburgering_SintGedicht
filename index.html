@@ -52,6 +52,43 @@
     <p class="loading-text" id="loading-text">Bezig met controleren bij de IND...</p>
   </section>
 
+  <!-- DEPORTATIE-SCHRIKSCHERM -->
+  <section id="screen-deportation" class="screen deportation">
+    <div class="warning-icon">⚠️</div>
+    <h1>NIET GESLAAGD</h1>
+    <p>
+      Bij deze bent u niet geslaagd voor de inburgeringscursus. De IND is
+      ingeschakeld en u zult vanavond nog worden gedeporteerd naar België.
+    </p>
+    <p><strong>De overheid neemt uw telefoon in beslag.</strong></p>
+    <div class="countdown" id="countdown">9</div>
+  </section>
+
+  <!-- NEP TELEFOON GEBLOKKEERD SCHERM -->
+  <section id="screen-phone-blocked" class="screen phone-blocked">
+    <div class="lock-icon">🔒</div>
+    <p class="blocked-title">TOESTEL GEBLOKKEERD</p>
+    <p class="blocked-sub">Immigratie- en Naturalisatiedienst</p>
+  </section>
+
+  <!-- OPLUCHTING / GRAPJE SCHERM -->
+  <section id="screen-grapje" class="screen grapje">
+    <div class="relief-icon">😂</div>
+    <h1>Nee joh, grapje!</h1>
+    <p>Hier zijn de vragen die je fout had. Probeer het nog een keer.</p>
+    <button class="btn" id="btn-naar-herkansing">Oké, nog een kans</button>
+  </section>
+
+  <!-- MEME SCHERM (tweede keer fout) -->
+  <section id="screen-meme" class="screen meme">
+    <div class="meme-box">
+      <p class="meme-caption meme-top">BEN JE NU SERIEUS?</p>
+      <div class="meme-image">🙄</div>
+      <p class="meme-caption meme-bottom">KOM OP, DOE JE BEST ;P</p>
+    </div>
+    <button class="btn" id="btn-naar-herkansing-meme">Nog een keer</button>
+  </section>
+
   <!-- RESULTAAT / DIPLOMA SCHERM -->
   <section id="screen-result" class="screen">
     <div class="diploma">
@@ -60,7 +97,7 @@
       <p class="diploma-sub">hiermee wordt officieel verklaard dat</p>
       <p class="diploma-name">Merel</p>
       <p class="diploma-sub" id="result-title">een titel heeft verdiend</p>
-      <p class="diploma-score">Score: <span id="score-text">0 / 0</span></p>
+      <p class="diploma-score">Aantal pogingen: <span id="score-text">1</span></p>
       <p class="diploma-footer">
         <!-- TODO(human): pas deze slotzin eventueel aan met een persoonlijke grap of boodschap. -->
         Getekend, Sint &amp; Piet — en de rest van de familie.

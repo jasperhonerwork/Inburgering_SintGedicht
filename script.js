@@ -93,20 +93,26 @@ const QUESTIONS = [
   },
 ];
 
-const TITLES = [
-  { min: 0.0, title: "Nog volop Indonesisch bloed, terug naar de inburgeringsles" },
-  { min: 0.4, title: "Aardig op weg, maar let nog op met de hagelslag" },
-  { min: 0.7, title: "Bijna een echte Hollander" },
-  { min: 0.9, title: "Volledig en met lof ingeburgerd" },
-];
+const TITLES_BY_ROUNDS = {
+  1: "Geslaagd in één keer, perfect ingeburgerd",
+  2: "Geslaagd na een strenge waarschuwing van de IND",
+  default: "Eindelijk geslaagd, na de nodige meme-schaamte",
+};
 
 let currentIndex = 0;
-let score = 0;
+let activeQuestions = [...QUESTIONS];
+let roundWrongQuestions = [];
+let deportationShown = false;
+let roundsTaken = 1;
 
 const screens = {
   intro: document.getElementById("screen-intro"),
   quiz: document.getElementById("screen-quiz"),
   loading: document.getElementById("screen-loading"),
+  deportation: document.getElementById("screen-deportation"),
+  phoneBlocked: document.getElementById("screen-phone-blocked"),
+  grapje: document.getElementById("screen-grapje"),
+  meme: document.getElementById("screen-meme"),
   result: document.getElementById("screen-result"),
 };
 
@@ -124,27 +130,34 @@ document.getElementById("q-total").textContent = QUESTIONS.length;
 
 document.getElementById("btn-start").addEventListener("click", () => {
   currentIndex = 0;
-  score = 0;
+  activeQuestions = [...QUESTIONS];
+  roundWrongQuestions = [];
+  deportationShown = false;
+  roundsTaken = 1;
   showScreen("quiz");
   renderQuestion();
 });
 
 document.getElementById("btn-retry").addEventListener("click", () => {
   currentIndex = 0;
-  score = 0;
+  activeQuestions = [...QUESTIONS];
+  roundWrongQuestions = [];
+  deportationShown = false;
+  roundsTaken = 1;
   showScreen("intro");
 });
 
 function renderQuestion() {
-  const q = QUESTIONS[currentIndex];
+  const q = activeQuestions[currentIndex];
   document.getElementById("q-index").textContent = currentIndex + 1;
+  document.getElementById("q-total").textContent = activeQuestions.length;
   document.getElementById("question-text").textContent = q.question;
   document.getElementById("feedback").textContent = "";
   document.getElementById("btn-next").style.display = "none";
   mascot.textContent = "🧦";
   mascot.classList.remove("happy", "sad");
 
-  const pct = (currentIndex / QUESTIONS.length) * 100;
+  const pct = (currentIndex / activeQuestions.length) * 100;
   document.getElementById("progress-fill").style.width = pct + "%";
 
   const container = document.getElementById("options-container");
@@ -160,25 +173,22 @@ function renderQuestion() {
 }
 
 function selectOption(selectedIndex) {
-  const q = QUESTIONS[currentIndex];
+  const q = activeQuestions[currentIndex];
   const buttons = document.querySelectorAll(".option");
   buttons.forEach((b) => b.classList.add("disabled"));
 
   const isCorrect = selectedIndex === q.correctIndex;
   buttons[selectedIndex].classList.add(isCorrect ? "correct" : "wrong");
-  if (!isCorrect) {
-    buttons[q.correctIndex].classList.add("correct");
-  }
 
   const feedback = document.getElementById("feedback");
   feedback.textContent = isCorrect ? q.feedbackCorrect : q.feedbackWrong;
   feedback.style.color = isCorrect ? "#1f9d55" : "#d64545";
 
   if (isCorrect) {
-    score++;
     mascot.textContent = "😄";
     mascot.classList.add("happy");
   } else {
+    roundWrongQuestions.push(q);
     mascot.textContent = "😳";
     mascot.classList.add("sad");
     triggerShake();
@@ -202,23 +212,52 @@ function triggerHorse() {
 
 document.getElementById("btn-next").addEventListener("click", () => {
   currentIndex++;
-  if (currentIndex < QUESTIONS.length) {
+  if (currentIndex < activeQuestions.length) {
     renderQuestion();
-  } else {
+  } else if (roundWrongQuestions.length === 0) {
     showScreen("loading");
     setTimeout(showResult, 1800);
+  } else if (!deportationShown) {
+    deportationShown = true;
+    startDeportationSequence();
+  } else {
+    showScreen("meme");
   }
 });
 
+function startDeportationSequence() {
+  showScreen("deportation");
+  let secondsLeft = 9;
+  const countdownEl = document.getElementById("countdown");
+  countdownEl.textContent = secondsLeft;
+  const timer = setInterval(() => {
+    secondsLeft--;
+    countdownEl.textContent = secondsLeft;
+    if (secondsLeft <= 0) {
+      clearInterval(timer);
+      showScreen("phoneBlocked");
+      setTimeout(() => showScreen("grapje"), 3000);
+    }
+  }, 1000);
+}
+
+document.getElementById("btn-naar-herkansing").addEventListener("click", startRetryRound);
+document.getElementById("btn-naar-herkansing-meme").addEventListener("click", startRetryRound);
+
+function startRetryRound() {
+  roundsTaken++;
+  activeQuestions = [...roundWrongQuestions];
+  roundWrongQuestions = [];
+  currentIndex = 0;
+  showScreen("quiz");
+  renderQuestion();
+}
+
 function showResult() {
   document.getElementById("progress-fill").style.width = "100%";
-  const ratio = score / QUESTIONS.length;
-  let resultTitle = TITLES[0].title;
-  for (const t of TITLES) {
-    if (ratio >= t.min) resultTitle = t.title;
-  }
+  const resultTitle = TITLES_BY_ROUNDS[roundsTaken] || TITLES_BY_ROUNDS.default;
 
-  document.getElementById("score-text").textContent = `${score} / ${QUESTIONS.length}`;
+  document.getElementById("score-text").textContent = roundsTaken;
   document.getElementById("result-title").textContent = resultTitle;
   showScreen("result");
   launchPepernoten();
