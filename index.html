@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Officieel Inburgeringsexamen - Merel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="confetti-container" id="confetti"></div>
+
+<main class="card" id="app">
+
+  <!-- INTRO SCHERM -->
+  <section id="screen-intro" class="screen active">
+    <div class="stamp">OFFICIEEL</div>
+    <h1>🇳🇱 Koninklijk Inburgeringsexamen 🇳🇱</h1>
+    <p class="subtitle">Speciaal afgenomen bij: <strong>Merel</strong></p>
+    <p>
+      Beste Merel, welkom terug in het Koninkrijk der Nederlanden! Na jaren
+      onder de Indonesische zon moeten we helaas even checken of je nog wel
+      weet hoe het hier werkt. Geen paniek, het zijn maar
+      <span id="total-questions-label">X</span> simpele vragen.
+    </p>
+    <p class="fineprint">
+      <!-- TODO(human): voeg hier gerust een persoonlijke, grappige intro-zin toe,
+           bijvoorbeeld een verwijzing naar iets specifieks uit haar tijd in Indonesië. -->
+    </p>
+    <button class="btn" id="btn-start">Start het examen</button>
+  </section>
+
+  <!-- QUIZ SCHERM -->
+  <section id="screen-quiz" class="screen">
+    <div class="progress-bar">
+      <div class="progress-fill" id="progress-fill"></div>
+    </div>
+    <p class="question-counter"><span id="q-index">1</span> / <span id="q-total">8</span></p>
+    <h2 id="question-text">Vraag</h2>
+    <div class="options" id="options-container"></div>
+    <p class="feedback" id="feedback"></p>
+    <button class="btn" id="btn-next" style="display:none;">Volgende</button>
+  </section>
+
+  <!-- RESULTAAT / DIPLOMA SCHERM -->
+  <section id="screen-result" class="screen">
+    <div class="diploma">
+      <div class="diploma-seal">🏅</div>
+      <h1>Diploma Inburgering</h1>
+      <p class="diploma-sub">hiermee wordt officieel verklaard dat</p>
+      <p class="diploma-name">Merel</p>
+      <p class="diploma-sub" id="result-title">een titel heeft verdiend</p>
+      <p class="diploma-score">Score: <span id="score-text">0 / 0</span></p>
+      <p class="diploma-footer">
+        <!-- TODO(human): pas deze slotzin eventueel aan met een persoonlijke grap of boodschap. -->
+        Getekend, Sint &amp; Piet — en de rest van de familie.
+      </p>
+    </div>
+    <button class="btn" id="btn-retry">Nog een keer proberen</button>
+  </section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
