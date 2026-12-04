@@ -533,8 +533,8 @@ function downloadCertificate() {
   ctx.fillStyle = "#e2660a";
   ctx.font = "italic 26px Georgia, serif";
   const rhymeLines = [
-    "Nu snel terug naar je gedicht,",
-    "voor dít rijmpje heb ik voor AI gezwicht 😉",
+    "Ga nu terug naar je eigen gedicht —",
+    "dit ene rijmpje is door AI gedicht 😉",
   ];
   rhymeLines.forEach((line, i) => {
     ctx.fillText(line, canvas.width / 2, 500 + i * 38);
