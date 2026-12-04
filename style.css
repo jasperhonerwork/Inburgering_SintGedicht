@@ -414,32 +414,6 @@ p { color: #3a3a3a; line-height: 1.5; }
   white-space: nowrap;
 }
 
-/* Uitspraken-vraag */
-.guess-phrase {
-  text-align: center;
-  font-size: 1.3rem;
-  font-style: italic;
-  font-weight: 700;
-  color: var(--navy);
-  margin: 10px 0 18px;
-}
-
-.guess-hint {
-  text-align: center;
-  font-size: 0.8rem;
-  color: #888;
-  font-style: italic;
-  margin-top: 8px;
-}
-
-.guess-answer {
-  text-align: center;
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--orange-dark);
-  margin: 4px 0 14px;
-}
-
 /* Pepernoten (ronde variant van confetti) */
 .confetti-piece.pepernoot {
   width: 10px;

@@ -14,11 +14,9 @@ const RIVER_MAP_LETTERED = `
   <path d="${WAAL_PATH}" fill="none" stroke="#1b2a4a" stroke-width="3"/>
   <path d="${LEK_PATH}" fill="none" stroke="#1b2a4a" stroke-width="3"/>
   <path d="${IJSSEL_PATH}" fill="none" stroke="#1b2a4a" stroke-width="3"/>
-  <path d="${MAAS_PATH}" fill="none" stroke="#1b2a4a" stroke-width="3"/>
   <circle cx="152.2" cy="248.3" r="10" fill="#ff7a1a"/><text x="152.2" y="252.3" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">A</text>
   <circle cx="131.0" cy="234.5" r="10" fill="#ff7a1a"/><text x="131.0" y="238.5" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">B</text>
   <circle cx="238.4" cy="175.2" r="10" fill="#ff7a1a"/><text x="238.4" y="179.2" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">C</text>
-  <circle cx="177.5" cy="255.2" r="10" fill="#ff7a1a"/><text x="177.5" y="259.2" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">D</text>
   <text x="250" y="90" font-size="11" fill="#555">Duitsland &#8594;</text>
   <text x="15" y="190" font-size="11" fill="#555">Noordzee</text>
 </svg>
@@ -49,11 +47,11 @@ const CATEGORIES = [
     icon: "🧀",
     questions: [
       {
-        question: "Het regent. Wat doet de gemiddelde Nederlander?",
+        question: "Het regent pijpenstelen. Hoe reageert een geboren en getogen Nederlander hierop?",
         options: [
-          "Blijft binnen tot het droog is",
-          "Pakt de fiets, een jas is genoeg",
-          "Belt meteen de noodhulp",
+          "Blijft binnen tot het overdrijft",
+          "Pakt gewoon de fiets, een regenjas erover",
+          "Belt direct het rampenteam",
         ],
         correctIndex: 1,
         feedbackCorrect: "Precies. Regen is hier geen reden om iets af te zeggen.",
@@ -78,11 +76,11 @@ const CATEGORIES = [
     icon: "📜",
     questions: [
       {
-        question: "In welk jaar werd Nederland officieel gesticht als koninkrijk, met Willem I als eerste koning?",
-        options: ["1648", "1795", "1815"],
-        correctIndex: 2,
-        feedbackCorrect: "Correct. Sinds 1815 is Nederland een koninkrijk.",
-        feedbackWrong: "Nee, dat was in 1815.",
+        question: "In welk jaar werd de Republiek der Zeven Verenigde Nederlanden gesticht?",
+        options: ["1581", "1648", "1795"],
+        correctIndex: 0,
+        feedbackCorrect: "Correct. In 1581 zwoeren de Nederlandse gewesten met het Plakkaat van Verlatinghe trouw af aan de Spaanse koning.",
+        feedbackWrong: "Nee, dat was in 1581, met het Plakkaat van Verlatinghe.",
       },
       {
         question: "Met welk verdrag was Nederland in 1957 medeoprichter van wat nu de Europese Unie is?",
@@ -102,31 +100,10 @@ const CATEGORIES = [
         question: "Bekijk de kaart van het Nederlandse rivierengebied. Welke rivier is de Lek?",
         mapSvg: RIVER_MAP_LETTERED,
         revealSvg: RIVER_MAP_REVEAL,
-        options: ["Rivier A", "Rivier B", "Rivier C", "Rivier D"],
+        options: ["Rivier A", "Rivier B", "Rivier C"],
         correctIndex: 1,
         feedbackCorrect: "Correct! Rivier B is de Lek, de voortzetting van de Nederrijn.",
         feedbackWrong: "Helaas, Rivier B was de Lek.",
-      },
-    ],
-  },
-  {
-    title: "Uitspraken",
-    label: "Nederlandse uitspraken (met accent)",
-    icon: "🗣️",
-    questions: [
-      {
-        type: "guess",
-        phrase: "Sjaat hirtak, bad hattak",
-        answer: "Zaterdag, patatdag",
-        feedbackCorrect: "Lekker bezig!",
-        feedbackWrong: "Geen zorgen, nu weet je 'm voor de volgende keer.",
-      },
-      {
-        type: "guess",
-        phrase: "Koe kenne bakkur",
-        answer: "Koekenbakker",
-        feedbackCorrect: "Lekker bezig!",
-        feedbackWrong: "Geen zorgen, nu weet je 'm voor de volgende keer.",
       },
     ],
   },
@@ -219,6 +196,7 @@ document.getElementById("btn-start").addEventListener("click", () => {
 });
 
 document.getElementById("btn-retry").addEventListener("click", () => {
+  sessionStorage.removeItem("examResult");
   showScreen("intro");
 });
 
@@ -250,12 +228,10 @@ function renderQuestion() {
   const q = activeQuestions[currentIndex];
   document.getElementById("q-index").textContent = currentIndex + 1;
   document.getElementById("q-total").textContent = activeQuestions.length;
-  document.getElementById("question-text").textContent =
-    q.type === "guess" ? "Welke Nederlandse uitspraak is dit?" : q.question;
+  document.getElementById("question-text").textContent = q.question;
   document.getElementById("feedback").textContent = "";
   document.getElementById("question-reveal").innerHTML = "";
-  document.getElementById("question-extra").innerHTML =
-    q.mapSvg || (q.type === "guess" ? `<p class="guess-phrase">"${q.phrase}"</p>` : "");
+  document.getElementById("question-extra").innerHTML = q.mapSvg || "";
   document.getElementById("btn-next").style.display = "none";
   mascot.textContent = "🧦";
   mascot.classList.remove("happy", "sad");
@@ -268,11 +244,6 @@ function renderQuestion() {
 
   if (q.type === "estimate") {
     renderEstimateInput(container, q);
-    return;
-  }
-
-  if (q.type === "guess") {
-    renderGuessPrompt(container, q);
     return;
   }
 
@@ -312,59 +283,6 @@ function renderEstimateInput(container, q) {
 
 function submitEstimate(value, q) {
   const isCorrect = value >= q.toleranceLow && value <= q.toleranceHigh;
-  const feedback = document.getElementById("feedback");
-  feedback.textContent = isCorrect ? q.feedbackCorrect : q.feedbackWrong;
-  feedback.style.color = isCorrect ? "#1f9d55" : "#d64545";
-
-  if (isCorrect) {
-    mascot.textContent = "😄";
-    mascot.classList.add("happy");
-  } else {
-    roundWrongQuestions.push(q);
-    mascot.textContent = "😳";
-    mascot.classList.add("sad");
-    triggerShake();
-  }
-
-  document.getElementById("btn-next").style.display = "block";
-}
-
-function renderGuessPrompt(container, q) {
-  const revealBtn = document.createElement("button");
-  revealBtn.className = "btn";
-  revealBtn.textContent = "Toon antwoord";
-  revealBtn.addEventListener("click", () => revealGuessAnswer(container, q));
-
-  const hint = document.createElement("p");
-  hint.className = "guess-hint";
-  hint.textContent = "(maar roep eerst hardop je eigen antwoord!)";
-
-  container.appendChild(revealBtn);
-  container.appendChild(hint);
-}
-
-function revealGuessAnswer(container, q) {
-  document.getElementById("question-reveal").innerHTML =
-    `<p class="guess-answer">${q.answer}</p>`;
-  container.innerHTML = "";
-
-  const yesBtn = document.createElement("button");
-  yesBtn.className = "option";
-  yesBtn.textContent = "Yes, dat zei ik!";
-  yesBtn.addEventListener("click", () => respondGuess(true, q));
-
-  const noBtn = document.createElement("button");
-  noBtn.className = "option";
-  noBtn.textContent = "Huh, nee ik had iets totaal anders";
-  noBtn.addEventListener("click", () => respondGuess(false, q));
-
-  container.appendChild(yesBtn);
-  container.appendChild(noBtn);
-}
-
-function respondGuess(isCorrect, q) {
-  document.querySelectorAll(".option").forEach((b) => b.classList.add("disabled"));
-
   const feedback = document.getElementById("feedback");
   feedback.textContent = isCorrect ? q.feedbackCorrect : q.feedbackWrong;
   feedback.style.color = isCorrect ? "#1f9d55" : "#d64545";
@@ -477,6 +395,24 @@ function showResult() {
   document.getElementById("result-title").textContent = resultTitle;
   showScreen("result");
   launchPepernoten();
+  sessionStorage.setItem("examResult", JSON.stringify({ roundsTaken }));
+}
+
+// Als je terugkomt van de "waarom Nederland geweldig is"-pagina na te zijn geslaagd,
+// meteen het diploma tonen in plaats van opnieuw bij het intro te beginnen.
+const savedResult = sessionStorage.getItem("examResult");
+if (savedResult) {
+  try {
+    const data = JSON.parse(savedResult);
+    roundsTaken = data.roundsTaken || 1;
+    document.getElementById("progress-fill").style.width = "100%";
+    document.getElementById("score-text").textContent = roundsTaken;
+    document.getElementById("result-title").textContent =
+      TITLES_BY_ROUNDS[roundsTaken] || TITLES_BY_ROUNDS.default;
+    showScreen("result");
+  } catch (e) {
+    sessionStorage.removeItem("examResult");
+  }
 }
 
 function launchPepernoten(originX, originY) {
