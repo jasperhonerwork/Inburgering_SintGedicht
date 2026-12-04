@@ -240,29 +240,6 @@ p { color: #3a3a3a; line-height: 1.5; }
 .mascot.happy { transform: scale(1.3) rotate(-8deg); }
 .mascot.sad { transform: scale(1.1) rotate(8deg); filter: grayscale(0.4); }
 
-/* Galopperend Sinterklaaspaard bij fout antwoord */
-.horse {
-  position: fixed;
-  top: 40%;
-  left: -80px;
-  font-size: 2.2rem;
-  z-index: 60;
-  pointer-events: none;
-  opacity: 0;
-}
-
-.horse.gallop {
-  animation: gallop 1.4s ease-in-out;
-}
-
-@keyframes gallop {
-  0% { left: -80px; opacity: 1; transform: translateY(0) scaleX(-1); }
-  45% { transform: translateY(-10px) scaleX(-1); }
-  50% { transform: translateY(0) scaleX(-1); }
-  95% { opacity: 1; }
-  100% { left: 110vw; opacity: 0; transform: translateY(0) scaleX(-1); }
-}
-
 /* Laadscherm "IND controle" */
 #screen-loading { text-align: center; padding: 40px 10px; }
 

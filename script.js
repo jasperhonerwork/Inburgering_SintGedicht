@@ -117,7 +117,6 @@ const screens = {
 };
 
 const appCard = document.getElementById("app");
-const horse = document.getElementById("horse");
 const mascot = document.getElementById("mascot");
 
 function showScreen(name) {
@@ -192,7 +191,6 @@ function selectOption(selectedIndex) {
     mascot.textContent = "😳";
     mascot.classList.add("sad");
     triggerShake();
-    triggerHorse();
   }
 
   document.getElementById("btn-next").style.display = "block";
@@ -202,12 +200,6 @@ function triggerShake() {
   appCard.classList.remove("shake");
   void appCard.offsetWidth; // forceer reflow zodat de animatie opnieuw start
   appCard.classList.add("shake");
-}
-
-function triggerHorse() {
-  horse.classList.remove("gallop");
-  void horse.offsetWidth;
-  horse.classList.add("gallop");
 }
 
 document.getElementById("btn-next").addEventListener("click", () => {
