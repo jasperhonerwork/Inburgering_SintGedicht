@@ -1,6 +1,38 @@
 // Inburgeringsexamen voor Merel
-// TODO(human): vervang of vul vraag 7 (hieronder gemarkeerd) aan met een
-// specifieke, persoonlijke grap over Indonesie / haar terugkeer naar NL.
+
+const RIVER_MAP_LETTERED = `
+<svg viewBox="0 0 260 220" class="river-map" xmlns="http://www.w3.org/2000/svg">
+  <path d="M60,20 L95,14 L135,22 L165,10 L195,26 L212,52 L220,85 L210,115 L222,145 L205,175 L170,195 L130,205 L95,200 L65,185 L45,160 L38,130 L44,100 L30,65 Z" fill="#dce9f7" stroke="#8aa9c9" stroke-width="2"/>
+  <path d="M215,90 C180,95 160,100 140,105 C110,112 90,120 60,150" fill="none" stroke="#1b2a4a" stroke-width="3"/>
+  <path d="M140,105 C120,115 100,118 70,118" fill="none" stroke="#1b2a4a" stroke-width="3"/>
+  <path d="M140,105 C128,85 118,65 95,35" fill="none" stroke="#1b2a4a" stroke-width="3"/>
+  <path d="M175,190 C150,175 120,170 90,160 C70,155 55,150 45,140" fill="none" stroke="#1b2a4a" stroke-width="3"/>
+  <circle cx="60" cy="150" r="9" fill="#ff7a1a"/><text x="60" y="154" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">A</text>
+  <circle cx="70" cy="118" r="9" fill="#ff7a1a"/><text x="70" y="122" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">B</text>
+  <circle cx="95" cy="35" r="9" fill="#ff7a1a"/><text x="95" y="39" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">C</text>
+  <circle cx="45" cy="140" r="9" fill="#ff7a1a"/><text x="45" y="144" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">D</text>
+  <text x="195" y="85" font-size="9" fill="#555">Duitsland &#8594;</text>
+  <text x="15" y="100" font-size="9" fill="#555">Noordzee</text>
+</svg>
+<p class="map-caption">Schematisch, niet op schaal</p>`;
+
+const RIVER_MAP_REVEAL = `
+<svg viewBox="0 0 260 220" class="river-map" xmlns="http://www.w3.org/2000/svg">
+  <path d="M60,20 L95,14 L135,22 L165,10 L195,26 L212,52 L220,85 L210,115 L222,145 L205,175 L170,195 L130,205 L95,200 L65,185 L45,160 L38,130 L44,100 L30,65 Z" fill="#dce9f7" stroke="#8aa9c9" stroke-width="2"/>
+  <path d="M215,90 C180,95 160,100 140,105 C110,112 90,120 60,150" fill="none" stroke="#1f9d55" stroke-width="3"/>
+  <path d="M140,105 C120,115 100,118 70,118" fill="none" stroke="#ff7a1a" stroke-width="3"/>
+  <path d="M140,105 C128,85 118,65 95,35" fill="none" stroke="#d64545" stroke-width="3"/>
+  <path d="M175,190 C150,175 120,170 90,160 C70,155 55,150 45,140" fill="none" stroke="#1b2a4a" stroke-width="3"/>
+  <text x="195" y="85" font-size="9" fill="#555">Duitsland &#8594;</text>
+  <text x="15" y="100" font-size="9" fill="#555">Noordzee</text>
+</svg>
+<p class="map-legend">
+  <span style="color:#1f9d55">&#9632;</span> Waal &nbsp;
+  <span style="color:#ff7a1a">&#9632;</span> Lek &nbsp;
+  <span style="color:#d64545">&#9632;</span> IJssel &nbsp;
+  <span style="color:#1b2a4a">&#9632;</span> Maas
+</p>
+<p class="map-caption">Schematisch, niet op schaal</p>`;
 
 const QUESTIONS = [
   {
@@ -26,26 +58,15 @@ const QUESTIONS = [
     feedbackWrong: "Nee! Regen stopt hier helemaal niemand. Zeker niet op de fiets.",
   },
   {
-    question: "Iemand vraagt: \"gezellig toch?\" Wat is het juiste antwoord, zelfs als het dat niet was?",
-    options: [
-      "\"Nee, eigenlijk wel saai\"",
-      "\"Ja, heel gezellig!\"",
-      "\"Wat betekent gezellig precies?\"",
-    ],
-    correctIndex: 1,
-    feedbackCorrect: "Goed zo. 'Gezellig' is verplicht, ook als het miezerig weer was en de koffie koud.",
-    feedbackWrong: "Fout antwoord, dit kan sociale schade opleveren. Altijd 'gezellig' zeggen.",
-  },
-  {
     question: "Het is etenstijd bij een Nederlands gezin. Hoe laat is dat ongeveer?",
     options: [
-      "18:00",
+      "17:30",
       "20:30",
       "Wanneer iedereen toevallig honger heeft",
     ],
     correctIndex: 0,
-    feedbackCorrect: "Klopt. 18:00, op de kop af, en daarna is de keuken dicht.",
-    feedbackWrong: "Nee, hier wordt om 18:00 gegeten. Punt.",
+    feedbackCorrect: "Klopt. 17:30, op de kop af, en daarna is de keuken dicht.",
+    feedbackWrong: "Nee, hier wordt om 17:30 gegeten. Punt.",
   },
   {
     question: "Je krijgt de rekening bij een etentje met vrienden. Wat gebeurt er?",
@@ -58,38 +79,89 @@ const QUESTIONS = [
     feedbackCorrect: "Welkom bij 'Dutch paying'. Precies splitten is hier een nationale sport.",
     feedbackWrong: "Mis! Hier wordt vrolijk tot op de cent gesplitst. Wen er maar aan.",
   },
+
+  // --- Geschiedenis ---
   {
-    question: "Wat doe je met hagelslag?",
-    options: [
-      "Op je brood, bij het ontbijt",
-      "Als toetje bij het avondeten",
-      "Nooit gezien, geen idee wat dat is",
-    ],
-    correctIndex: 0,
-    feedbackCorrect: "Correct! Chocolade op brood, voor het ontbijt. Volkomen normaal hier.",
-    feedbackWrong: "Fout, dit is een essentieel Nederlands ontbijtritueel. Snel bijspijkeren.",
-  },
-  {
-    question: "Hoe begroet je in Nederland iemand die je al jaren niet gezien hebt na een lange tijd in het buitenland?",
-    options: [
-      "Drie kussen en meteen klagen over het weer",
-      "Een formele buiging",
-      "Gewoon negeren, is Hollandse gewoonte",
-    ],
-    correctIndex: 0,
-    feedbackCorrect: "Precies. Drie kussen, en binnen tien seconden gaat het over het weer.",
-    feedbackWrong: "Nee! Het moet drie kussen zijn, gevolgd door een weerklacht.",
-  },
-  {
-    question: "Je fiets heeft geen licht en het is donker. Wat gebeurt er?",
-    options: [
-      "Niemand die daar iets van zegt",
-      "Grote kans op een boete van de politie",
-      "Je mag niet meer fietsen in Nederland",
-    ],
+    question: "In welke eeuw valt de Nederlandse 'Gouden Eeuw' (bloeiperiode van handel, kunst en wetenschap)?",
+    options: ["De 15e eeuw", "De 17e eeuw", "De 19e eeuw"],
     correctIndex: 1,
-    feedbackCorrect: "Klopt helemaal. Geen licht, grote kans op een bekeuring. Welkom terug.",
-    feedbackWrong: "Fout, dit kost je zomaar een boete. Licht erop, graag.",
+    feedbackCorrect: "Correct. De 17e eeuw, met schilders als Rembrandt en wereldwijde handel.",
+    feedbackWrong: "Nee, dat was de 17e eeuw.",
+  },
+  {
+    question: "De VOC, opgericht in 1602, wordt gezien als 's werelds eerste multinational en de eerste op een beurs genoteerde onderneming. Waar staat VOC voor?",
+    options: ["Vereenigde Oostindische Compagnie", "Verenigde Overzeese Coöperatie", "Vrije Ondernemers Confederatie"],
+    correctIndex: 0,
+    feedbackCorrect: "Klopt. De Vereenigde Oostindische Compagnie, opgericht in 1602.",
+    feedbackWrong: "Nee, het is de Vereenigde Oostindische Compagnie.",
+  },
+  {
+    question: "In welk jaar werd Nederland officieel een koninkrijk, met Willem I als eerste koning?",
+    options: ["1648", "1795", "1815"],
+    correctIndex: 2,
+    feedbackCorrect: "Correct. Sinds 1815 is Nederland een koninkrijk.",
+    feedbackWrong: "Nee, dat was in 1815.",
+  },
+  {
+    question: "Welke Nederlandse stadhouder werd in 1689 ook koning van Engeland, Schotland en Ierland?",
+    options: ["Willem III", "Maurits van Oranje", "Johan de Witt"],
+    correctIndex: 0,
+    feedbackCorrect: "Correct. Willem III, samen met zijn vrouw Mary II.",
+    feedbackWrong: "Nee, dat was Willem III.",
+  },
+  {
+    question: "Op welke dag viert Nederland Bevrijdingsdag?",
+    options: ["4 mei", "5 mei", "8 mei"],
+    correctIndex: 1,
+    feedbackCorrect: "Correct. 5 mei, een dag na Dodenherdenking op 4 mei.",
+    feedbackWrong: "Nee, dat is 5 mei.",
+  },
+  {
+    question: "Met welk verdrag was Nederland in 1957 medeoprichter van wat nu de Europese Unie is?",
+    options: ["Verdrag van Rome", "Verdrag van Maastricht", "Verdrag van Utrecht"],
+    correctIndex: 0,
+    feedbackCorrect: "Correct. Het Verdrag van Rome uit 1957, de basis van de EEG.",
+    feedbackWrong: "Nee, dat was het Verdrag van Rome.",
+  },
+
+  // --- Geografie ---
+  {
+    question: "Bekijk de kaart van het Nederlandse rivierengebied. Welke rivier is de Lek?",
+    mapSvg: RIVER_MAP_LETTERED,
+    revealSvg: RIVER_MAP_REVEAL,
+    options: ["Rivier A", "Rivier B", "Rivier C", "Rivier D"],
+    correctIndex: 1,
+    feedbackCorrect: "Correct! Rivier B is de Lek, de voortzetting van de Nederrijn.",
+    feedbackWrong: "Helaas, Rivier B was de Lek.",
+  },
+
+  // --- Waar of niet waar ---
+  {
+    question: "Waar of niet waar: de oude klassieke Nederlandse dubbeltje past precies in het gat van een cd of dvd. Een ingenieur bij Philips haalde zijn portemonnee toen ze het hadden over de grootte van het gat, pakte een dubbeltje en stelde die maat voor.",
+    options: ["Waar", "Niet waar"],
+    correctIndex: 0,
+    feedbackCorrect: "Waar! Philips-ontwikkelaar Joop Sinjou legde inderdaad een dubbeltje op tafel om de maat van het gat te bepalen.",
+    feedbackWrong: "Toch waar! Philips-ontwikkelaar Joop Sinjou legde een dubbeltje op tafel om de maat van het gat te bepalen.",
+  },
+  {
+    question: "Waar of niet waar: in Nederland zijn er meer fietsen dan inwoners.",
+    options: ["Waar", "Niet waar"],
+    correctIndex: 0,
+    feedbackCorrect: "Waar! Nederland telt al jaren meer fietsen dan mensen.",
+    feedbackWrong: "Toch waar! Nederland telt al jaren meer fietsen dan mensen.",
+  },
+
+  // --- Schattingsvraag (deze mag na een fout antwoord het juiste antwoord tonen) ---
+  {
+    type: "estimate",
+    question: "Schattingsvraag: hoeveel vierkante kilometer land heeft Nederland door de eeuwen heen ongeveer op de zee gewonnen (ingepolderd)?",
+    unit: "km²",
+    correctValue: 1650,
+    toleranceLow: 1000,
+    toleranceHigh: 2500,
+    revealAnswerOnWrong: true,
+    feedbackCorrect: "Goed geraden! Het is ongeveer 1.650 km², vooral dankzij de Zuiderzeewerken en de IJsselmeerpolders.",
+    feedbackWrong: "Mooie poging, maar het juiste antwoord is ongeveer 1.650 km² (vooral dankzij de Zuiderzeewerken en de IJsselmeerpolders). Onthoud dit goed, want deze vraag kom je nog een keer tegen!",
   },
 ];
 
@@ -152,6 +224,8 @@ function renderQuestion() {
   document.getElementById("q-total").textContent = activeQuestions.length;
   document.getElementById("question-text").textContent = q.question;
   document.getElementById("feedback").textContent = "";
+  document.getElementById("question-reveal").innerHTML = "";
+  document.getElementById("question-extra").innerHTML = q.mapSvg || "";
   document.getElementById("btn-next").style.display = "none";
   mascot.textContent = "🧦";
   mascot.classList.remove("happy", "sad");
@@ -162,6 +236,11 @@ function renderQuestion() {
   const container = document.getElementById("options-container");
   container.innerHTML = "";
 
+  if (q.type === "estimate") {
+    renderEstimateInput(container, q);
+    return;
+  }
+
   q.options.forEach((optionText, i) => {
     const btn = document.createElement("button");
     btn.className = "option";
@@ -169,6 +248,50 @@ function renderQuestion() {
     btn.addEventListener("click", () => selectOption(i));
     container.appendChild(btn);
   });
+}
+
+function renderEstimateInput(container, q) {
+  const wrapper = document.createElement("div");
+  wrapper.className = "estimate-wrapper";
+
+  const input = document.createElement("input");
+  input.type = "number";
+  input.className = "estimate-input";
+  input.placeholder = `Jouw schatting in ${q.unit}`;
+
+  const submitBtn = document.createElement("button");
+  submitBtn.className = "btn";
+  submitBtn.textContent = "Antwoord geven";
+  submitBtn.addEventListener("click", () => {
+    const value = Number(input.value);
+    if (input.value === "" || Number.isNaN(value)) return;
+    submitBtn.disabled = true;
+    input.disabled = true;
+    submitEstimate(value, q);
+  });
+
+  wrapper.appendChild(input);
+  wrapper.appendChild(submitBtn);
+  container.appendChild(wrapper);
+}
+
+function submitEstimate(value, q) {
+  const isCorrect = value >= q.toleranceLow && value <= q.toleranceHigh;
+  const feedback = document.getElementById("feedback");
+  feedback.textContent = isCorrect ? q.feedbackCorrect : q.feedbackWrong;
+  feedback.style.color = isCorrect ? "#1f9d55" : "#d64545";
+
+  if (isCorrect) {
+    mascot.textContent = "😄";
+    mascot.classList.add("happy");
+  } else {
+    roundWrongQuestions.push(q);
+    mascot.textContent = "😳";
+    mascot.classList.add("sad");
+    triggerShake();
+  }
+
+  document.getElementById("btn-next").style.display = "block";
 }
 
 function selectOption(selectedIndex) {
@@ -182,6 +305,10 @@ function selectOption(selectedIndex) {
   const feedback = document.getElementById("feedback");
   feedback.textContent = isCorrect ? q.feedbackCorrect : q.feedbackWrong;
   feedback.style.color = isCorrect ? "#1f9d55" : "#d64545";
+
+  if (q.revealSvg) {
+    document.getElementById("question-reveal").innerHTML = q.revealSvg;
+  }
 
   if (isCorrect) {
     mascot.textContent = "😄";
@@ -274,5 +401,5 @@ function launchPepernoten(originX, originY) {
 // Klik ergens op het intro- of resultaatscherm voor een handvol pepernoten
 screens.intro.addEventListener("click", (e) => launchPepernoten(e.clientX, e.clientY));
 screens.result.addEventListener("click", (e) => {
-  if (e.target.id !== "btn-retry") launchPepernoten(e.clientX, e.clientY);
+  if (e.target.id !== "btn-retry" && e.target.id !== "btn-story") launchPepernoten(e.clientX, e.clientY);
 });

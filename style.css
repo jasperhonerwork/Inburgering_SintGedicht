@@ -95,6 +95,14 @@ p { color: #3a3a3a; line-height: 1.5; }
 .btn:hover { background: var(--orange-dark); }
 .btn:active { transform: scale(0.97); }
 
+.btn-story {
+  background: linear-gradient(135deg, var(--green), #17703f);
+  text-decoration: none;
+  text-align: center;
+}
+
+.btn-story:hover { background: linear-gradient(135deg, #17703f, var(--green)); }
+
 .progress-bar {
   height: 8px;
   background: #e6ddd0;
@@ -356,6 +364,50 @@ p { color: #3a3a3a; line-height: 1.5; }
   text-transform: uppercase;
   -webkit-text-stroke: 1.5px black;
   margin: 6px 0;
+}
+
+/* Rivierenkaart (geografie-vraag) */
+.river-map {
+  width: 100%;
+  max-width: 220px;
+  display: block;
+  margin: 10px auto 4px;
+}
+
+.map-caption {
+  text-align: center;
+  font-size: 0.75rem;
+  color: #999;
+  font-style: italic;
+  margin: 0 0 8px;
+}
+
+.map-legend {
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--navy);
+  margin: 4px 0 0;
+}
+
+/* Schattingsvraag */
+.estimate-wrapper {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.estimate-input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 2px solid #e6ddd0;
+  border-radius: 10px;
+  font-size: 0.95rem;
+}
+
+.estimate-wrapper .btn {
+  width: auto;
+  margin: 0;
+  white-space: nowrap;
 }
 
 /* Pepernoten (ronde variant van confetti) */
