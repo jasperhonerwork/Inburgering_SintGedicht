@@ -369,7 +369,7 @@ p { color: #3a3a3a; line-height: 1.5; }
 /* Rivierenkaart (geografie-vraag) */
 .river-map {
   width: 100%;
-  max-width: 220px;
+  max-width: 260px;
   display: block;
   margin: 10px auto 4px;
 }

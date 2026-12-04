@@ -1,38 +1,46 @@
 // Inburgeringsexamen voor Merel
 
+// Omtrek gebaseerd op echte Natural Earth (public domain) coördinaten van Nederland.
+const NL_OUTLINE_PATH = "M 227.7,399.9 L 219.2,399.6 L 211.1,399.4 L 206.9,398.7 L 202.4,396.6 L 202.3,396.6 L 200.3,392.3 L 197.8,387.1 L 198.5,383.9 L 206.0,374.9 L 207.1,372.4 L 206.3,371.0 L 207.1,367.1 L 212.9,353.6 L 213.6,348.2 L 211.1,344.4 L 207.3,342.1 L 195.2,338.1 L 189.4,332.5 L 186.7,327.6 L 184.0,326.2 L 180.0,327.9 L 170.0,329.7 L 161.8,327.0 L 152.2,317.7 L 149.9,309.4 L 148.7,303.0 L 146.3,300.8 L 143.1,304.1 L 139.0,309.3 L 130.9,309.9 L 128.6,308.7 L 128.2,305.8 L 127.7,303.1 L 125.5,299.7 L 123.1,297.8 L 112.8,307.3 L 109.0,307.3 L 104.1,303.6 L 101.7,300.0 L 96.5,302.1 L 91.7,306.5 L 93.3,314.9 L 90.8,316.4 L 84.9,315.7 L 78.3,312.2 L 70.9,310.1 L 59.7,304.4 L 44.1,309.1 L 33.3,303.5 L 24.3,302.9 L 18.6,298.5 L 12.6,290.9 L 16.9,286.0 L 21.0,284.3 L 37.5,283.3 L 49.5,286.3 L 71.1,302.7 L 76.6,302.5 L 82.4,300.5 L 79.4,296.0 L 74.0,293.9 L 66.0,289.5 L 59.6,283.3 L 74.6,281.3 L 72.5,278.1 L 70.6,272.7 L 54.7,253.7 L 57.4,248.6 L 61.4,237.6 L 66.4,228.4 L 70.3,225.9 L 76.8,219.5 L 91.0,200.4 L 100.0,184.9 L 106.7,166.5 L 116.5,115.9 L 119.4,107.3 L 124.2,97.8 L 130.1,99.5 L 134.2,102.3 L 148.9,95.1 L 174.0,76.3 L 181.4,60.1 L 188.7,52.6 L 217.6,37.9 L 233.5,33.5 L 258.1,32.4 L 275.9,29.8 L 297.3,28.8 L 305.4,37.9 L 310.1,44.5 L 317.7,48.2 L 329.5,50.7 L 328.8,63.8 L 328.9,89.7 L 328.0,94.3 L 322.7,105.2 L 317.1,124.9 L 315.6,137.7 L 313.9,140.2 L 291.5,140.1 L 288.3,142.4 L 287.9,145.2 L 289.0,148.5 L 288.5,151.8 L 286.7,154.5 L 287.7,158.7 L 291.6,163.6 L 298.6,166.6 L 306.2,166.9 L 310.1,166.3 L 313.0,169.8 L 315.8,175.1 L 315.6,181.9 L 314.5,190.9 L 310.9,199.2 L 300.5,208.9 L 295.9,212.2 L 291.6,214.0 L 289.5,216.5 L 288.5,219.7 L 288.8,222.6 L 296.1,230.3 L 295.9,232.1 L 293.8,236.1 L 291.0,239.9 L 272.0,247.7 L 264.2,247.1 L 259.7,251.0 L 258.3,251.8 L 253.4,248.2 L 242.3,244.0 L 238.2,245.5 L 235.9,247.7 L 228.9,250.5 L 223.9,254.8 L 223.9,260.4 L 232.7,274.7 L 235.8,277.5 L 236.0,282.9 L 240.2,289.6 L 244.6,298.1 L 245.1,303.4 L 244.6,308.9 L 242.3,316.6 L 234.7,334.6 L 234.6,338.1 L 235.2,340.7 L 237.8,341.4 L 239.8,342.8 L 239.2,345.2 L 225.0,357.7 L 223.1,359.9 L 217.1,359.3 L 216.2,361.4 L 217.0,364.7 L 219.4,367.7 L 224.5,369.2 L 228.8,372.4 L 232.3,378.6 L 227.7,399.9 Z M 78.3,312.2 L 77.1,317.4 L 73.8,323.2 L 62.6,331.4 L 50.9,336.9 L 44.9,336.2 L 40.7,333.4 L 38.5,330.4 L 32.3,327.5 L 23.7,326.0 L 18.4,329.2 L 14.5,332.1 L 11.2,331.6 L 8.7,329.2 L 6.8,325.4 L 4.2,313.4 L 10.6,311.2 L 24.5,310.4 L 35.2,314.6 L 49.3,316.6 L 60.1,310.9 L 68.6,315.8 L 78.3,312.2 Z M 54.9,263.5 L 63.1,271.0 L 64.9,273.5 L 65.5,276.0 L 55.0,279.0 L 43.9,269.8 L 36.5,272.0 L 33.7,267.6 L 33.7,264.9 L 41.3,262.6 L 54.9,263.5 Z M 134.1,79.9 L 125.7,89.7 L 120.6,86.9 L 119.1,84.7 L 121.7,77.1 L 134.1,64.4 L 134.1,79.9 Z M 152.9,47.2 L 137.3,57.3 L 135.9,55.7 L 146.0,46.9 L 152.9,47.2 Z M 171.3,36.4 L 163.4,37.5 L 159.8,35.6 L 178.8,30.1 L 190.8,28.5 L 193.0,29.2 L 171.3,36.4 Z M 222.3,26.4 L 205.6,28.6 L 200.0,26.9 L 199.0,25.3 L 203.6,24.4 L 217.8,24.1 L 222.2,25.5 L 222.3,26.4 Z M 256.4,19.2 L 244.6,23.9 L 241.7,22.9 L 242.4,21.6 L 252.8,18.6 L 256.4,19.2 Z M 290.4,9.3 L 282.5,9.8 L 284.8,6.1 L 292.0,3.4 L 296.0,3.4 L 290.4,9.3 Z";
+
+const WAAL_PATH = "M 245.2,249.0 L 230.8,243.4 L 215.6,248.3 L 194.4,249.7 L 180.1,242.8 L 152.2,248.3 L 141.2,251.0 L 126.8,252.4 L 115.8,253.8 L 101.4,244.1 L 99.8,238.6 L 84.5,234.5 L 69.3,230.3";
+const LEK_PATH = "M 245.2,249.0 L 230.8,243.4 L 225.7,235.9 L 219.8,230.3 L 202.9,233.1 L 190.2,232.4 L 172.5,230.3 L 152.2,233.1 L 139.5,233.8 L 131.0,234.5 L 122.6,237.2 L 111.6,241.4 L 104.0,241.4";
+const IJSSEL_PATH = "M 245.2,249.0 L 230.8,243.4 L 225.7,235.9 L 219.8,230.3 L 228.3,231.7 L 236.7,227.6 L 241.8,216.6 L 245.2,208.3 L 241.8,193.1 L 238.4,175.2 L 235.9,157.2 L 224.0,149.7 L 216.4,147.6";
+const MAAS_PATH = "M 202.9,397.2 L 209.7,383.4 L 214.7,365.5 L 219.8,351.7 L 228.3,339.3 L 236.7,326.9 L 242.6,314.5 L 236.7,296.6 L 226.6,282.8 L 218.1,264.8 L 202.9,257.9 L 177.5,255.2 L 152.2,253.8 L 131.0,253.8 L 115.8,253.8";
+
 const RIVER_MAP_LETTERED = `
-<svg viewBox="0 0 260 220" class="river-map" xmlns="http://www.w3.org/2000/svg">
-  <path d="M60,20 L95,14 L135,22 L165,10 L195,26 L212,52 L220,85 L210,115 L222,145 L205,175 L170,195 L130,205 L95,200 L65,185 L45,160 L38,130 L44,100 L30,65 Z" fill="#dce9f7" stroke="#8aa9c9" stroke-width="2"/>
-  <path d="M215,90 C180,95 160,100 140,105 C110,112 90,120 60,150" fill="none" stroke="#1b2a4a" stroke-width="3"/>
-  <path d="M140,105 C120,115 100,118 70,118" fill="none" stroke="#1b2a4a" stroke-width="3"/>
-  <path d="M140,105 C128,85 118,65 95,35" fill="none" stroke="#1b2a4a" stroke-width="3"/>
-  <path d="M175,190 C150,175 120,170 90,160 C70,155 55,150 45,140" fill="none" stroke="#1b2a4a" stroke-width="3"/>
-  <circle cx="60" cy="150" r="9" fill="#ff7a1a"/><text x="60" y="154" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">A</text>
-  <circle cx="70" cy="118" r="9" fill="#ff7a1a"/><text x="70" y="122" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">B</text>
-  <circle cx="95" cy="35" r="9" fill="#ff7a1a"/><text x="95" y="39" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">C</text>
-  <circle cx="45" cy="140" r="9" fill="#ff7a1a"/><text x="45" y="144" font-size="10" text-anchor="middle" fill="#fff" font-weight="700">D</text>
-  <text x="195" y="85" font-size="9" fill="#555">Duitsland &#8594;</text>
-  <text x="15" y="100" font-size="9" fill="#555">Noordzee</text>
+<svg viewBox="0 0 338 400" class="river-map" xmlns="http://www.w3.org/2000/svg">
+  <path d="${NL_OUTLINE_PATH}" fill="#dce9f7" stroke="#8aa9c9" stroke-width="1.5"/>
+  <path d="${WAAL_PATH}" fill="none" stroke="#1b2a4a" stroke-width="3"/>
+  <path d="${LEK_PATH}" fill="none" stroke="#1b2a4a" stroke-width="3"/>
+  <path d="${IJSSEL_PATH}" fill="none" stroke="#1b2a4a" stroke-width="3"/>
+  <path d="${MAAS_PATH}" fill="none" stroke="#1b2a4a" stroke-width="3"/>
+  <circle cx="152.2" cy="248.3" r="10" fill="#ff7a1a"/><text x="152.2" y="252.3" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">A</text>
+  <circle cx="131.0" cy="234.5" r="10" fill="#ff7a1a"/><text x="131.0" y="238.5" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">B</text>
+  <circle cx="238.4" cy="175.2" r="10" fill="#ff7a1a"/><text x="238.4" y="179.2" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">C</text>
+  <circle cx="177.5" cy="255.2" r="10" fill="#ff7a1a"/><text x="177.5" y="259.2" font-size="11" text-anchor="middle" fill="#fff" font-weight="700">D</text>
+  <text x="250" y="90" font-size="11" fill="#555">Duitsland &#8594;</text>
+  <text x="15" y="190" font-size="11" fill="#555">Noordzee</text>
 </svg>
-<p class="map-caption">Schematisch, niet op schaal</p>`;
+<p class="map-caption">Echte omtrek van Nederland (rivierlopen vereenvoudigd)</p>`;
 
 const RIVER_MAP_REVEAL = `
-<svg viewBox="0 0 260 220" class="river-map" xmlns="http://www.w3.org/2000/svg">
-  <path d="M60,20 L95,14 L135,22 L165,10 L195,26 L212,52 L220,85 L210,115 L222,145 L205,175 L170,195 L130,205 L95,200 L65,185 L45,160 L38,130 L44,100 L30,65 Z" fill="#dce9f7" stroke="#8aa9c9" stroke-width="2"/>
-  <path d="M215,90 C180,95 160,100 140,105 C110,112 90,120 60,150" fill="none" stroke="#1f9d55" stroke-width="3"/>
-  <path d="M140,105 C120,115 100,118 70,118" fill="none" stroke="#ff7a1a" stroke-width="3"/>
-  <path d="M140,105 C128,85 118,65 95,35" fill="none" stroke="#d64545" stroke-width="3"/>
-  <path d="M175,190 C150,175 120,170 90,160 C70,155 55,150 45,140" fill="none" stroke="#1b2a4a" stroke-width="3"/>
-  <text x="195" y="85" font-size="9" fill="#555">Duitsland &#8594;</text>
-  <text x="15" y="100" font-size="9" fill="#555">Noordzee</text>
+<svg viewBox="0 0 338 400" class="river-map" xmlns="http://www.w3.org/2000/svg">
+  <path d="${NL_OUTLINE_PATH}" fill="#dce9f7" stroke="#8aa9c9" stroke-width="1.5"/>
+  <path d="${WAAL_PATH}" fill="none" stroke="#1f9d55" stroke-width="3"/>
+  <path d="${LEK_PATH}" fill="none" stroke="#ff7a1a" stroke-width="3"/>
+  <path d="${IJSSEL_PATH}" fill="none" stroke="#d64545" stroke-width="3"/>
+  <path d="${MAAS_PATH}" fill="none" stroke="#6a3fb5" stroke-width="3"/>
+  <text x="250" y="90" font-size="11" fill="#555">Duitsland &#8594;</text>
+  <text x="15" y="190" font-size="11" fill="#555">Noordzee</text>
 </svg>
 <p class="map-legend">
   <span style="color:#1f9d55">&#9632;</span> Waal &nbsp;
   <span style="color:#ff7a1a">&#9632;</span> Lek &nbsp;
   <span style="color:#d64545">&#9632;</span> IJssel &nbsp;
-  <span style="color:#1b2a4a">&#9632;</span> Maas
+  <span style="color:#6a3fb5">&#9632;</span> Maas
 </p>
-<p class="map-caption">Schematisch, niet op schaal</p>`;
+<p class="map-caption">Echte omtrek van Nederland (rivierlopen vereenvoudigd)</p>`;
 
 const QUESTIONS = [
   {
