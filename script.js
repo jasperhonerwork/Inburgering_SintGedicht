@@ -128,8 +128,6 @@ const CATEGORIES = [
         question: "Schattingsvraag: hoeveel vierkante kilometer land heeft Nederland door de eeuwen heen ongeveer op de zee gewonnen (ingepolderd)?",
         unit: "km²",
         correctValue: 1650,
-        toleranceLow: 1300,
-        toleranceHigh: 2000,
         revealAnswerOnWrong: true,
         feedbackCorrect: "Goed geraden! Het is ongeveer 1.650 km², vooral dankzij de Zuiderzeewerken en de IJsselmeerpolders.",
         feedbackWrong: "Mooie poging, maar het juiste antwoord is ongeveer 1.650 km² (vooral dankzij de Zuiderzeewerken en de IJsselmeerpolders). Onthoud dit goed, want deze vraag kom je nog een keer tegen!",
@@ -274,7 +272,7 @@ function renderEstimateInput(container, q) {
 }
 
 function submitEstimate(value, q) {
-  const isCorrect = value >= q.toleranceLow && value <= q.toleranceHigh;
+  const isCorrect = value === q.correctValue;
   const feedback = document.getElementById("feedback");
   feedback.textContent = isCorrect ? q.feedbackCorrect : q.feedbackWrong;
   feedback.style.color = isCorrect ? "#1f9d55" : "#d64545";
