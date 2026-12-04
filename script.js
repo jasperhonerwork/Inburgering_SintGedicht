@@ -6,7 +6,6 @@ const NL_OUTLINE_PATH = "M 227.7,399.9 L 219.2,399.6 L 211.1,399.4 L 206.9,398.7
 const WAAL_PATH = "M 245.2,249.0 L 230.8,243.4 L 215.6,248.3 L 194.4,249.7 L 180.1,242.8 L 152.2,248.3 L 141.2,251.0 L 126.8,252.4 L 115.8,253.8 L 101.4,244.1 L 99.8,238.6 L 84.5,234.5 L 69.3,230.3";
 const LEK_PATH = "M 245.2,249.0 L 230.8,243.4 L 225.7,235.9 L 219.8,230.3 L 202.9,233.1 L 190.2,232.4 L 172.5,230.3 L 152.2,233.1 L 139.5,233.8 L 131.0,234.5 L 122.6,237.2 L 111.6,241.4 L 104.0,241.4";
 const IJSSEL_PATH = "M 245.2,249.0 L 230.8,243.4 L 225.7,235.9 L 219.8,230.3 L 228.3,231.7 L 236.7,227.6 L 241.8,216.6 L 245.2,208.3 L 241.8,193.1 L 238.4,175.2 L 235.9,157.2 L 224.0,149.7 L 216.4,147.6";
-const MAAS_PATH = "M 202.9,397.2 L 209.7,383.4 L 214.7,365.5 L 219.8,351.7 L 228.3,339.3 L 236.7,326.9 L 242.6,314.5 L 236.7,296.6 L 226.6,282.8 L 218.1,264.8 L 202.9,257.9 L 177.5,255.2 L 152.2,253.8 L 131.0,253.8 L 115.8,253.8";
 
 const RIVER_MAP_LETTERED = `
 <svg viewBox="0 0 338 400" class="river-map" xmlns="http://www.w3.org/2000/svg">
@@ -28,15 +27,13 @@ const RIVER_MAP_REVEAL = `
   <path d="${WAAL_PATH}" fill="none" stroke="#1f9d55" stroke-width="3"/>
   <path d="${LEK_PATH}" fill="none" stroke="#ff7a1a" stroke-width="3"/>
   <path d="${IJSSEL_PATH}" fill="none" stroke="#d64545" stroke-width="3"/>
-  <path d="${MAAS_PATH}" fill="none" stroke="#6a3fb5" stroke-width="3"/>
   <text x="250" y="90" font-size="11" fill="#555">Duitsland &#8594;</text>
   <text x="15" y="190" font-size="11" fill="#555">Noordzee</text>
 </svg>
 <p class="map-legend">
   <span style="color:#1f9d55">&#9632;</span> Waal &nbsp;
   <span style="color:#ff7a1a">&#9632;</span> Lek &nbsp;
-  <span style="color:#d64545">&#9632;</span> IJssel &nbsp;
-  <span style="color:#6a3fb5">&#9632;</span> Maas
+  <span style="color:#d64545">&#9632;</span> IJssel
 </p>
 <p class="map-caption">Echte omtrek van Nederland (rivierlopen vereenvoudigd)</p>`;
 
@@ -82,13 +79,6 @@ const CATEGORIES = [
         feedbackCorrect: "Correct. In 1581 zwoeren de Nederlandse gewesten met het Plakkaat van Verlatinghe trouw af aan de Spaanse koning.",
         feedbackWrong: "Nee, dat was in 1581, met het Plakkaat van Verlatinghe.",
       },
-      {
-        question: "Met welk verdrag was Nederland in 1957 medeoprichter van wat nu de Europese Unie is?",
-        options: ["Verdrag van Rome", "Verdrag van Maastricht", "Verdrag van Utrecht"],
-        correctIndex: 0,
-        feedbackCorrect: "Correct. Het Verdrag van Rome uit 1957, de basis van de EEG.",
-        feedbackWrong: "Nee, dat was het Verdrag van Rome.",
-      },
     ],
   },
   {
@@ -113,7 +103,7 @@ const CATEGORIES = [
     icon: "🤔",
     questions: [
       {
-        question: "Waar of niet waar: het gat in een cd of dvd is precies zo groot als een ouderwets dubbeltje, omdat een Philips-ingenieur er destijds letterlijk een op tafel legde om de maat te bepalen.",
+        question: "Waar of niet waar: het gat in een cd of dvd is precies zo groot als een ouderwets dubbeltje.",
         options: ["Waar", "Niet waar"],
         correctIndex: 0,
         feedbackCorrect: "Waar! Philips-ontwikkelaar Joop Sinjou bepaalde de maat inderdaad met een dubbeltje.",
@@ -138,8 +128,8 @@ const CATEGORIES = [
         question: "Schattingsvraag: hoeveel vierkante kilometer land heeft Nederland door de eeuwen heen ongeveer op de zee gewonnen (ingepolderd)?",
         unit: "km²",
         correctValue: 1650,
-        toleranceLow: 1000,
-        toleranceHigh: 2500,
+        toleranceLow: 1300,
+        toleranceHigh: 2000,
         revealAnswerOnWrong: true,
         feedbackCorrect: "Goed geraden! Het is ongeveer 1.650 km², vooral dankzij de Zuiderzeewerken en de IJsselmeerpolders.",
         feedbackWrong: "Mooie poging, maar het juiste antwoord is ongeveer 1.650 km² (vooral dankzij de Zuiderzeewerken en de IJsselmeerpolders). Onthoud dit goed, want deze vraag kom je nog een keer tegen!",
@@ -341,7 +331,7 @@ document.getElementById("btn-next").addEventListener("click", () => {
   currentIndex++;
   if (currentIndex < activeQuestions.length) {
     renderQuestion();
-  } else if (!inRetryMode && categoryIndex + 1 < CATEGORIES.length) {
+  } else if (!inRetryMode) {
     enterCategory(categoryIndex + 1);
   } else {
     finishPass();
