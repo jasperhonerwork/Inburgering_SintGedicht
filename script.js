@@ -82,39 +82,11 @@ const QUESTIONS = [
 
   // --- Geschiedenis ---
   {
-    question: "In welke eeuw valt de Nederlandse 'Gouden Eeuw' (bloeiperiode van handel, kunst en wetenschap)?",
-    options: ["De 15e eeuw", "De 17e eeuw", "De 19e eeuw"],
-    correctIndex: 1,
-    feedbackCorrect: "Correct. De 17e eeuw, met schilders als Rembrandt en wereldwijde handel.",
-    feedbackWrong: "Nee, dat was de 17e eeuw.",
-  },
-  {
-    question: "De VOC, opgericht in 1602, wordt gezien als 's werelds eerste multinational en de eerste op een beurs genoteerde onderneming. Waar staat VOC voor?",
-    options: ["Vereenigde Oostindische Compagnie", "Verenigde Overzeese Coöperatie", "Vrije Ondernemers Confederatie"],
-    correctIndex: 0,
-    feedbackCorrect: "Klopt. De Vereenigde Oostindische Compagnie, opgericht in 1602.",
-    feedbackWrong: "Nee, het is de Vereenigde Oostindische Compagnie.",
-  },
-  {
-    question: "In welk jaar werd Nederland officieel een koninkrijk, met Willem I als eerste koning?",
+    question: "In welk jaar werd Nederland officieel gesticht als koninkrijk, met Willem I als eerste koning?",
     options: ["1648", "1795", "1815"],
     correctIndex: 2,
     feedbackCorrect: "Correct. Sinds 1815 is Nederland een koninkrijk.",
     feedbackWrong: "Nee, dat was in 1815.",
-  },
-  {
-    question: "Welke Nederlandse stadhouder werd in 1689 ook koning van Engeland, Schotland en Ierland?",
-    options: ["Willem III", "Maurits van Oranje", "Johan de Witt"],
-    correctIndex: 0,
-    feedbackCorrect: "Correct. Willem III, samen met zijn vrouw Mary II.",
-    feedbackWrong: "Nee, dat was Willem III.",
-  },
-  {
-    question: "Op welke dag viert Nederland Bevrijdingsdag?",
-    options: ["4 mei", "5 mei", "8 mei"],
-    correctIndex: 1,
-    feedbackCorrect: "Correct. 5 mei, een dag na Dodenherdenking op 4 mei.",
-    feedbackWrong: "Nee, dat is 5 mei.",
   },
   {
     question: "Met welk verdrag was Nederland in 1957 medeoprichter van wat nu de Europese Unie is?",
