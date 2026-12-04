@@ -42,108 +42,137 @@ const RIVER_MAP_REVEAL = `
 </p>
 <p class="map-caption">Echte omtrek van Nederland (rivierlopen vereenvoudigd)</p>`;
 
-const QUESTIONS = [
+const CATEGORIES = [
   {
-    question: "Iemand nodigt je uit voor 'een kopje koffie, kom gezellig rond 10'. Hoe laat kom je aan?",
-    options: [
-      "Rond 10 uur, zoals gezegd",
-      "Een uur later, dat is toch de bedoeling",
-      "Om 9:45, Nederlanders zijn altijd te laat zelf",
+    title: "Nederlandse cultuur",
+    label: "het dagelijks leven in Nederland",
+    icon: "🧀",
+    questions: [
+      {
+        question: "Iemand nodigt je uit voor 'een kopje koffie, kom gezellig rond 10'. Hoe laat kom je aan?",
+        options: [
+          "Rond 10 uur, zoals gezegd",
+          "Een uur later, dat is toch de bedoeling",
+          "Om 9:45, Nederlanders zijn altijd te laat zelf",
+        ],
+        correctIndex: 0,
+        feedbackCorrect: "Correct. In Nederland betekent een tijdsafspraak ook echt die tijd.",
+        feedbackWrong: "Fout! Hier is 10 uur echt 10 uur. Wennen, hè?",
+      },
+      {
+        question: "Het regent. Wat doet de gemiddelde Nederlander?",
+        options: [
+          "Blijft binnen tot het droog is",
+          "Pakt de fiets, een jas is genoeg",
+          "Belt meteen de noodhulp",
+        ],
+        correctIndex: 1,
+        feedbackCorrect: "Precies. Regen is hier geen reden om iets af te zeggen.",
+        feedbackWrong: "Nee! Regen stopt hier helemaal niemand. Zeker niet op de fiets.",
+      },
+      {
+        question: "Het is etenstijd bij een Nederlands gezin. Hoe laat is dat ongeveer?",
+        options: [
+          "17:30",
+          "20:30",
+          "Wanneer iedereen toevallig honger heeft",
+        ],
+        correctIndex: 0,
+        feedbackCorrect: "Klopt. 17:30, op de kop af, en daarna is de keuken dicht.",
+        feedbackWrong: "Nee, hier wordt om 17:30 gegeten. Punt.",
+      },
+      {
+        question: "Je krijgt de rekening bij een etentje met vrienden. Wat gebeurt er?",
+        options: [
+          "Iedereen betaalt precies zijn eigen deel, tot op de cent",
+          "Een iemand trakteert altijd iedereen",
+          "Er wordt nooit over geld gepraat, dat is onbeschoft",
+        ],
+        correctIndex: 0,
+        feedbackCorrect: "Welkom bij 'Dutch paying'. Precies splitten is hier een nationale sport.",
+        feedbackWrong: "Mis! Hier wordt vrolijk tot op de cent gesplitst. Wen er maar aan.",
+      },
     ],
-    correctIndex: 0,
-    feedbackCorrect: "Correct. In Nederland betekent een tijdsafspraak ook echt die tijd.",
-    feedbackWrong: "Fout! Hier is 10 uur echt 10 uur. Wennen, hè?",
   },
   {
-    question: "Het regent. Wat doet de gemiddelde Nederlander?",
-    options: [
-      "Blijft binnen tot het droog is",
-      "Pakt de fiets, een jas is genoeg",
-      "Belt meteen de noodhulp",
+    title: "Geschiedenis",
+    label: "de Nederlandse geschiedenis",
+    icon: "📜",
+    questions: [
+      {
+        question: "In welk jaar werd Nederland officieel gesticht als koninkrijk, met Willem I als eerste koning?",
+        options: ["1648", "1795", "1815"],
+        correctIndex: 2,
+        feedbackCorrect: "Correct. Sinds 1815 is Nederland een koninkrijk.",
+        feedbackWrong: "Nee, dat was in 1815.",
+      },
+      {
+        question: "Met welk verdrag was Nederland in 1957 medeoprichter van wat nu de Europese Unie is?",
+        options: ["Verdrag van Rome", "Verdrag van Maastricht", "Verdrag van Utrecht"],
+        correctIndex: 0,
+        feedbackCorrect: "Correct. Het Verdrag van Rome uit 1957, de basis van de EEG.",
+        feedbackWrong: "Nee, dat was het Verdrag van Rome.",
+      },
     ],
-    correctIndex: 1,
-    feedbackCorrect: "Precies. Regen is hier geen reden om iets af te zeggen.",
-    feedbackWrong: "Nee! Regen stopt hier helemaal niemand. Zeker niet op de fiets.",
   },
   {
-    question: "Het is etenstijd bij een Nederlands gezin. Hoe laat is dat ongeveer?",
-    options: [
-      "17:30",
-      "20:30",
-      "Wanneer iedereen toevallig honger heeft",
+    title: "Geografie",
+    label: "de Nederlandse geografie",
+    icon: "🗺️",
+    questions: [
+      {
+        question: "Bekijk de kaart van het Nederlandse rivierengebied. Welke rivier is de Lek?",
+        mapSvg: RIVER_MAP_LETTERED,
+        revealSvg: RIVER_MAP_REVEAL,
+        options: ["Rivier A", "Rivier B", "Rivier C", "Rivier D"],
+        correctIndex: 1,
+        feedbackCorrect: "Correct! Rivier B is de Lek, de voortzetting van de Nederrijn.",
+        feedbackWrong: "Helaas, Rivier B was de Lek.",
+      },
     ],
-    correctIndex: 0,
-    feedbackCorrect: "Klopt. 17:30, op de kop af, en daarna is de keuken dicht.",
-    feedbackWrong: "Nee, hier wordt om 17:30 gegeten. Punt.",
   },
   {
-    question: "Je krijgt de rekening bij een etentje met vrienden. Wat gebeurt er?",
-    options: [
-      "Iedereen betaalt precies zijn eigen deel, tot op de cent",
-      "Een iemand trakteert altijd iedereen",
-      "Er wordt nooit over geld gepraat, dat is onbeschoft",
+    title: "Waar of niet waar",
+    label: "waar of niet waar",
+    icon: "🤔",
+    questions: [
+      {
+        question: "Waar of niet waar: het gat in een cd of dvd is precies zo groot als een ouderwets dubbeltje, omdat een Philips-ingenieur er destijds letterlijk een op tafel legde om de maat te bepalen.",
+        options: ["Waar", "Niet waar"],
+        correctIndex: 0,
+        feedbackCorrect: "Waar! Philips-ontwikkelaar Joop Sinjou bepaalde de maat inderdaad met een dubbeltje.",
+        feedbackWrong: "Toch waar! Philips-ontwikkelaar Joop Sinjou bepaalde de maat met een dubbeltje.",
+      },
+      {
+        question: "Waar of niet waar: in Nederland zijn er meer fietsen dan inwoners.",
+        options: ["Waar", "Niet waar"],
+        correctIndex: 0,
+        feedbackCorrect: "Waar! Nederland telt al jaren meer fietsen dan mensen.",
+        feedbackWrong: "Toch waar! Nederland telt al jaren meer fietsen dan mensen.",
+      },
     ],
-    correctIndex: 0,
-    feedbackCorrect: "Welkom bij 'Dutch paying'. Precies splitten is hier een nationale sport.",
-    feedbackWrong: "Mis! Hier wordt vrolijk tot op de cent gesplitst. Wen er maar aan.",
-  },
-
-  // --- Geschiedenis ---
-  {
-    question: "In welk jaar werd Nederland officieel gesticht als koninkrijk, met Willem I als eerste koning?",
-    options: ["1648", "1795", "1815"],
-    correctIndex: 2,
-    feedbackCorrect: "Correct. Sinds 1815 is Nederland een koninkrijk.",
-    feedbackWrong: "Nee, dat was in 1815.",
   },
   {
-    question: "Met welk verdrag was Nederland in 1957 medeoprichter van wat nu de Europese Unie is?",
-    options: ["Verdrag van Rome", "Verdrag van Maastricht", "Verdrag van Utrecht"],
-    correctIndex: 0,
-    feedbackCorrect: "Correct. Het Verdrag van Rome uit 1957, de basis van de EEG.",
-    feedbackWrong: "Nee, dat was het Verdrag van Rome.",
-  },
-
-  // --- Geografie ---
-  {
-    question: "Bekijk de kaart van het Nederlandse rivierengebied. Welke rivier is de Lek?",
-    mapSvg: RIVER_MAP_LETTERED,
-    revealSvg: RIVER_MAP_REVEAL,
-    options: ["Rivier A", "Rivier B", "Rivier C", "Rivier D"],
-    correctIndex: 1,
-    feedbackCorrect: "Correct! Rivier B is de Lek, de voortzetting van de Nederrijn.",
-    feedbackWrong: "Helaas, Rivier B was de Lek.",
-  },
-
-  // --- Waar of niet waar ---
-  {
-    question: "Waar of niet waar: de oude klassieke Nederlandse dubbeltje past precies in het gat van een cd of dvd. Een ingenieur bij Philips haalde zijn portemonnee toen ze het hadden over de grootte van het gat, pakte een dubbeltje en stelde die maat voor.",
-    options: ["Waar", "Niet waar"],
-    correctIndex: 0,
-    feedbackCorrect: "Waar! Philips-ontwikkelaar Joop Sinjou legde inderdaad een dubbeltje op tafel om de maat van het gat te bepalen.",
-    feedbackWrong: "Toch waar! Philips-ontwikkelaar Joop Sinjou legde een dubbeltje op tafel om de maat van het gat te bepalen.",
-  },
-  {
-    question: "Waar of niet waar: in Nederland zijn er meer fietsen dan inwoners.",
-    options: ["Waar", "Niet waar"],
-    correctIndex: 0,
-    feedbackCorrect: "Waar! Nederland telt al jaren meer fietsen dan mensen.",
-    feedbackWrong: "Toch waar! Nederland telt al jaren meer fietsen dan mensen.",
-  },
-
-  // --- Schattingsvraag (deze mag na een fout antwoord het juiste antwoord tonen) ---
-  {
-    type: "estimate",
-    question: "Schattingsvraag: hoeveel vierkante kilometer land heeft Nederland door de eeuwen heen ongeveer op de zee gewonnen (ingepolderd)?",
-    unit: "km²",
-    correctValue: 1650,
-    toleranceLow: 1000,
-    toleranceHigh: 2500,
-    revealAnswerOnWrong: true,
-    feedbackCorrect: "Goed geraden! Het is ongeveer 1.650 km², vooral dankzij de Zuiderzeewerken en de IJsselmeerpolders.",
-    feedbackWrong: "Mooie poging, maar het juiste antwoord is ongeveer 1.650 km² (vooral dankzij de Zuiderzeewerken en de IJsselmeerpolders). Onthoud dit goed, want deze vraag kom je nog een keer tegen!",
+    title: "Schattingsvraag",
+    label: "een schatting",
+    icon: "🔢",
+    questions: [
+      {
+        type: "estimate",
+        question: "Schattingsvraag: hoeveel vierkante kilometer land heeft Nederland door de eeuwen heen ongeveer op de zee gewonnen (ingepolderd)?",
+        unit: "km²",
+        correctValue: 1650,
+        toleranceLow: 1000,
+        toleranceHigh: 2500,
+        revealAnswerOnWrong: true,
+        feedbackCorrect: "Goed geraden! Het is ongeveer 1.650 km², vooral dankzij de Zuiderzeewerken en de IJsselmeerpolders.",
+        feedbackWrong: "Mooie poging, maar het juiste antwoord is ongeveer 1.650 km² (vooral dankzij de Zuiderzeewerken en de IJsselmeerpolders). Onthoud dit goed, want deze vraag kom je nog een keer tegen!",
+      },
+    ],
   },
 ];
+
+const QUESTIONS = CATEGORIES.flatMap((cat) => cat.questions);
 
 const TITLES_BY_ROUNDS = {
   1: "Geslaagd in één keer, perfect ingeburgerd",
@@ -152,13 +181,16 @@ const TITLES_BY_ROUNDS = {
 };
 
 let currentIndex = 0;
-let activeQuestions = [...QUESTIONS];
+let categoryIndex = 0;
+let activeQuestions = [...CATEGORIES[0].questions];
 let roundWrongQuestions = [];
 let deportationShown = false;
 let roundsTaken = 1;
+let inRetryMode = false;
 
 const screens = {
   intro: document.getElementById("screen-intro"),
+  category: document.getElementById("screen-category"),
   quiz: document.getElementById("screen-quiz"),
   loading: document.getElementById("screen-loading"),
   deportation: document.getElementById("screen-deportation"),
@@ -180,23 +212,40 @@ document.getElementById("total-questions-label").textContent = QUESTIONS.length;
 document.getElementById("q-total").textContent = QUESTIONS.length;
 
 document.getElementById("btn-start").addEventListener("click", () => {
-  currentIndex = 0;
-  activeQuestions = [...QUESTIONS];
   roundWrongQuestions = [];
   deportationShown = false;
   roundsTaken = 1;
+  inRetryMode = false;
+  enterCategory(0);
+});
+
+document.getElementById("btn-retry").addEventListener("click", () => {
+  showScreen("intro");
+});
+
+document.getElementById("btn-category-continue").addEventListener("click", () => {
   showScreen("quiz");
   renderQuestion();
 });
 
-document.getElementById("btn-retry").addEventListener("click", () => {
+function enterCategory(idx) {
+  if (idx >= CATEGORIES.length) {
+    finishPass();
+    return;
+  }
+  categoryIndex = idx;
   currentIndex = 0;
-  activeQuestions = [...QUESTIONS];
-  roundWrongQuestions = [];
-  deportationShown = false;
-  roundsTaken = 1;
-  showScreen("intro");
-});
+  activeQuestions = CATEGORIES[idx].questions;
+
+  const cat = CATEGORIES[idx];
+  const n = cat.questions.length;
+  const intro = idx === 0 ? "Eerst" : "Nu";
+  document.getElementById("category-icon").textContent = cat.icon;
+  document.getElementById("category-title").textContent = cat.title;
+  document.getElementById("category-text").textContent =
+    `${intro} krijg je ${n} ${n === 1 ? "vraag" : "vragen"} over ${cat.label}.`;
+  showScreen("category");
+}
 
 function renderQuestion() {
   const q = activeQuestions[currentIndex];
@@ -313,7 +362,15 @@ document.getElementById("btn-next").addEventListener("click", () => {
   currentIndex++;
   if (currentIndex < activeQuestions.length) {
     renderQuestion();
-  } else if (roundWrongQuestions.length === 0) {
+  } else if (!inRetryMode && categoryIndex + 1 < CATEGORIES.length) {
+    enterCategory(categoryIndex + 1);
+  } else {
+    finishPass();
+  }
+});
+
+function finishPass() {
+  if (roundWrongQuestions.length === 0) {
     showScreen("loading");
     setTimeout(showResult, 1800);
   } else if (!deportationShown) {
@@ -322,7 +379,7 @@ document.getElementById("btn-next").addEventListener("click", () => {
   } else {
     showScreen("meme");
   }
-});
+}
 
 function startDeportationSequence() {
   showScreen("deportation");
@@ -345,6 +402,7 @@ document.getElementById("btn-naar-herkansing-meme").addEventListener("click", st
 
 function startRetryRound() {
   roundsTaken++;
+  inRetryMode = true;
   activeQuestions = [...roundWrongQuestions];
   roundWrongQuestions = [];
   currentIndex = 0;

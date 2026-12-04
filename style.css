@@ -285,6 +285,10 @@ p { color: #3a3a3a; line-height: 1.5; }
     repeating-radial-gradient(circle at 50% 50%, rgba(27,42,74,0.05) 0 2px, transparent 2px 14px);
 }
 
+/* Categorie-tussenscherm */
+.category-screen { text-align: center; padding: 30px 10px; }
+.category-icon { font-size: 2.6rem; margin-bottom: 6px; }
+
 /* Deportatie-schrikscherm */
 .deportation {
   text-align: center;
