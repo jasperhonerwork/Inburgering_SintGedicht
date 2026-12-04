@@ -103,6 +103,12 @@ p { color: #3a3a3a; line-height: 1.5; }
 
 .btn-story:hover { background: linear-gradient(135deg, #17703f, var(--green)); }
 
+.btn-download {
+  background: var(--navy);
+}
+
+.btn-download:hover { background: #122038; }
+
 .progress-bar {
   height: 8px;
   background: #e6ddd0;
@@ -188,16 +194,8 @@ p { color: #3a3a3a; line-height: 1.5; }
   color: var(--navy);
 }
 
-.diploma-rhyme {
-  margin-top: 16px;
-  font-size: 0.95rem;
-  font-style: italic;
-  color: var(--orange-dark);
-  line-height: 1.5;
-}
-
 .diploma-footer {
-  margin-top: 12px;
+  margin-top: 16px;
   font-size: 0.85rem;
   color: #888;
   font-style: italic;

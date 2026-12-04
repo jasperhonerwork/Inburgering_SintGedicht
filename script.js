@@ -463,6 +463,97 @@ function showResult() {
   sessionStorage.setItem("examResult", JSON.stringify({ roundsTaken }));
 }
 
+function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight) {
+  const words = text.split(" ");
+  let line = "";
+  let lines = [];
+  words.forEach((word) => {
+    const testLine = line ? `${line} ${word}` : word;
+    if (ctx.measureText(testLine).width > maxWidth && line) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = testLine;
+    }
+  });
+  if (line) lines.push(line);
+  lines.forEach((l, i) => ctx.fillText(l, x, y + i * lineHeight));
+  return y + lines.length * lineHeight;
+}
+
+function downloadCertificate() {
+  const canvas = document.createElement("canvas");
+  canvas.width = 1000;
+  canvas.height = 700;
+  const ctx = canvas.getContext("2d");
+
+  ctx.fillStyle = "#fff8ef";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.strokeStyle = "#ff7a1a";
+  ctx.lineWidth = 10;
+  ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+  ctx.setLineDash([10, 8]);
+  ctx.strokeStyle = "#1b2a4a";
+  ctx.lineWidth = 2;
+  ctx.strokeRect(40, 40, canvas.width - 80, canvas.height - 80);
+  ctx.setLineDash([]);
+
+  ctx.textAlign = "center";
+
+  ctx.font = "60px serif";
+  ctx.fillText("🏅", canvas.width / 2, 110);
+
+  // Titel
+  ctx.fillStyle = "#1b2a4a";
+  ctx.font = "700 42px Georgia, serif";
+  ctx.fillText("Certificaat van Slaging", canvas.width / 2, 170);
+
+  ctx.fillStyle = "#888";
+  ctx.font = "italic 20px Georgia, serif";
+  ctx.fillText("(Semi-officieel)", canvas.width / 2, 200);
+
+  ctx.fillStyle = "#3a3a3a";
+  ctx.font = "20px Georgia, serif";
+  ctx.fillText("hiermee wordt officieel verklaard dat", canvas.width / 2, 250);
+
+  ctx.fillStyle = "#e2660a";
+  ctx.font = "700 56px Georgia, serif";
+  ctx.fillText("Merel", canvas.width / 2, 320);
+
+  const resultTitle = document.getElementById("result-title").textContent;
+  ctx.fillStyle = "#3a3a3a";
+  ctx.font = "22px Georgia, serif";
+  wrapCanvasText(ctx, resultTitle, canvas.width / 2, 365, 760, 28);
+
+  ctx.fillStyle = "#1b2a4a";
+  ctx.font = "700 20px Georgia, serif";
+  ctx.fillText(`Aantal pogingen: ${roundsTaken}`, canvas.width / 2, 420);
+
+  ctx.fillStyle = "#e2660a";
+  ctx.font = "italic 24px Georgia, serif";
+  const rhymeLines = [
+    "Geslaagd! Berg je telefoon nu maar op,",
+    "en pak je gedicht weer erbij op de kop —",
+    "want daar, tussen de regels, wacht nog meer plezier,",
+    "lees maar fijn verder... Sinterklaas is hier!",
+  ];
+  rhymeLines.forEach((line, i) => {
+    ctx.fillText(line, canvas.width / 2, 490 + i * 34);
+  });
+
+  ctx.fillStyle = "#888";
+  ctx.font = "italic 18px Georgia, serif";
+  ctx.fillText("Getekend, Sint & Piet — en de rest van de familie.", canvas.width / 2, 650);
+
+  const link = document.createElement("a");
+  link.download = "certificaat-inburgering-merel.png";
+  link.href = canvas.toDataURL("image/png");
+  link.click();
+}
+
+document.getElementById("btn-download-certificate").addEventListener("click", downloadCertificate);
+
 // Als je terugkomt van de "waarom Nederland geweldig is"-pagina na te zijn geslaagd,
 // meteen het diploma tonen in plaats van opnieuw bij het intro te beginnen.
 const savedResult = sessionStorage.getItem("examResult");
