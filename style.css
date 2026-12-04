@@ -335,7 +335,13 @@ p { color: #3a3a3a; line-height: 1.5; }
   50% { margin-top: -8px; }
 }
 
-.faar-option.jumping { animation: none; }
+.faar-option.jumping { animation: bump 0.4s ease; }
+
+@keyframes bump {
+  0%, 100% { scale: 1 1; }
+  30% { scale: 0.8 1.2; }
+  55% { scale: 1.15 0.85; }
+}
 
 .faar-feedback {
   min-height: 1.4em;

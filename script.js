@@ -338,17 +338,22 @@ document.getElementById("btn-next").addEventListener("click", () => {
   }
 });
 
+const OOM_JASPER_ICON = "🧔";
 const FAAR_OPTIONS = [
   { label: "Opa en oma", icon: "👴👵" },
-  { label: "Tante Veer", icon: "🪶" },
-  { label: "Tante Stef", icon: "🎨" },
-  { label: "Oom Jasper", icon: "💎" },
+  { label: "Tante Veer", icon: "😎" },
+  { label: "Tante Stef", icon: "🤗" },
+  { label: "Oom Jasper", icon: OOM_JASPER_ICON },
 ];
+// Grotere pool dan er knoppen zijn, zodat een knop altijd naar een vrije plek kan
+// springen in plaats van op een andere knop te gaan staan.
 const FAAR_POSITIONS = [
-  { top: "10%", left: "8%", rotate: "-6deg" },
-  { top: "5%", left: "58%", rotate: "4deg" },
-  { top: "55%", left: "4%", rotate: "5deg" },
-  { top: "60%", left: "55%", rotate: "-4deg" },
+  { top: "8%", left: "6%", rotate: "-6deg" },
+  { top: "4%", left: "58%", rotate: "4deg" },
+  { top: "58%", left: "4%", rotate: "5deg" },
+  { top: "62%", left: "55%", rotate: "-4deg" },
+  { top: "30%", left: "32%", rotate: "3deg" },
+  { top: "6%", left: "30%", rotate: "-3deg" },
 ];
 
 document.getElementById("btn-faar-no").addEventListener("click", finishPass);
@@ -357,6 +362,14 @@ document.getElementById("btn-faar-yes").addEventListener("click", () => {
   renderFaarQuestion();
 });
 document.getElementById("btn-faar-next").addEventListener("click", finishPass);
+
+function placeFaarButton(btn, posIndex) {
+  const pos = FAAR_POSITIONS[posIndex];
+  btn.dataset.posIndex = posIndex;
+  btn.style.top = pos.top;
+  btn.style.left = pos.left;
+  btn.style.transform = `rotate(${pos.rotate})`;
+}
 
 function renderFaarQuestion() {
   const container = document.getElementById("faar-answers");
@@ -370,10 +383,7 @@ function renderFaarQuestion() {
     const btn = document.createElement("button");
     btn.className = "faar-option";
     btn.innerHTML = `<span class="faar-icon">${opt.icon}</span><span>${opt.label}</span>`;
-    const pos = FAAR_POSITIONS[i];
-    btn.style.top = pos.top;
-    btn.style.left = pos.left;
-    btn.style.transform = `rotate(${pos.rotate})`;
+    placeFaarButton(btn, i);
     btn.addEventListener("click", () => handleFaarClick(btn, container));
     container.appendChild(btn);
   });
@@ -384,17 +394,23 @@ function handleFaarClick(btn, container) {
 
   if (isOomJasper) {
     document.querySelectorAll(".faar-option").forEach((b) => (b.style.pointerEvents = "none"));
-    document.getElementById("faar-feedback").textContent = "Goedzo Faar, dat klopt helemaal! 💎";
+    document.getElementById("faar-feedback").textContent = `Goedzo Faar, dat klopt helemaal! ${OOM_JASPER_ICON}`;
     document.getElementById("btn-faar-next").style.display = "block";
     return;
   }
 
-  btn.innerHTML = `<span class="faar-icon">💎</span><span>Oom Jasper</span>`;
+  btn.innerHTML = `<span class="faar-icon">${OOM_JASPER_ICON}</span><span>Oom Jasper</span>`;
+
+  const occupied = Array.from(container.querySelectorAll(".faar-option"))
+    .filter((b) => b !== btn)
+    .map((b) => Number(b.dataset.posIndex));
+  const freeIndexes = FAAR_POSITIONS.map((_, i) => i).filter((i) => !occupied.includes(i));
+  const chosenIndex = freeIndexes[Math.floor(Math.random() * freeIndexes.length)];
+
+  btn.classList.remove("jumping");
+  void btn.offsetWidth; // forceer reflow zodat de botsanimatie opnieuw start
   btn.classList.add("jumping");
-  const freeSpot = FAAR_POSITIONS[Math.floor(Math.random() * FAAR_POSITIONS.length)];
-  btn.style.top = freeSpot.top;
-  btn.style.left = freeSpot.left;
-  btn.style.transform = `rotate(${Math.random() * 16 - 8}deg)`;
+  placeFaarButton(btn, chosenIndex);
 }
 
 function finishPass() {
